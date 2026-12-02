@@ -1,161 +1,60 @@
 // src/components/sections/Hero.tsx
-import { useEffect, useState } from 'react';
 import { portfolioData } from '../../data/portfolioData';
-import { usePortfolioStore } from '../../store/usePortfolioStore';
-import { Button } from '../ui/Button';
-import { ArrowDownIcon, EyeIcon, GitHubIcon, LinkedInIcon, MailIcon, MapPinIcon } from '../ui/Icons';
-
-const scrollTo = (id: string) => {
-  const el = document.getElementById(id);
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-};
-
-function useTypewriter(words: string[], speed = 90, pause = 1500) {
-  const [text, setText] = useState('');
-  const [wordIndex, setWordIndex] = useState(0);
-  const [deleting, setDeleting] = useState(false);
-
-  useEffect(() => {
-    const current = words[wordIndex % words.length];
-
-    if (!deleting && text === current) {
-      const timeout = window.setTimeout(() => setDeleting(true), pause);
-      return () => window.clearTimeout(timeout);
-    }
-
-    if (deleting && text === '') {
-      const timeout = window.setTimeout(() => {
-        setDeleting(false);
-        setWordIndex((i) => (i + 1) % words.length);
-      }, 200);
-      return () => window.clearTimeout(timeout);
-    }
-
-    const timeout = window.setTimeout(
-      () => {
-        setText((t) =>
-          deleting ? current.slice(0, t.length - 1) : current.slice(0, t.length + 1),
-        );
-      },
-      deleting ? speed / 2 : speed,
-    );
-    return () => window.clearTimeout(timeout);
-  }, [text, deleting, wordIndex, words, speed, pause]);
-
-  return text;
-}
 
 export function Hero() {
-  const { personal, roles } = portfolioData;
-  const typed = useTypewriter(roles);
-  const openCvModal = usePortfolioStore((s) => s.openCvModal);
-  const openEmailModal = usePortfolioStore((s) => s.openEmailModal);
-
-  const greetingWords = ['Hola,', 'soy'];
+  const { personal, facts, stats } = portfolioData;
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden"
-    >
-      {/* Background decoration */}
-      <div className="absolute inset-0 dot-grid opacity-50" aria-hidden />
-      <div
-        className="blob bg-accent-500 -top-10 -left-10 w-80 h-80 animate-float opacity-25"
-        style={{ filter: 'blur(56px)' }}
-        aria-hidden
-      />
-      <div
-        className="blob bg-accent2-500 top-1/4 -right-10 w-96 h-96 animate-float"
-        style={{ animationDelay: '2s', filter: 'blur(60px)' }}
-        aria-hidden
-      />
-
-      {/* Fade hacia la siguiente sección para evitar el corte abrupto del blob */}
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-surface-light dark:to-surface-dark"
-        aria-hidden
-      />
-
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="max-w-3xl">
-          <p className="text-base md:text-lg font-medium text-ink-light-muted dark:text-ink-dark-muted mb-4">
-            {greetingWords.map((w, i) => (
-              <span
-                key={i}
-                className="word-fade mr-2"
-                style={{ animationDelay: `${i * 150}ms` }}
+    <section id="inicio">
+      <div className="gutter pt-16 pb-16 sm:pt-24">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap items-end gap-x-16 gap-y-12">
+          <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-7">
+            <p className="label-mono text-accent">{personal.roleLine}</p>
+            <h1 className="display text-[clamp(2.625rem,6.4vw,5.75rem)] leading-[0.98] font-semibold">
+              {personal.headline.lead}{' '}
+              <span className="text-accent">{personal.headline.accent}</span>
+            </h1>
+            <p className="max-w-[620px] text-[19px] leading-normal text-body">
+              {personal.bio}
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href="#proyecto"
+                className="inline-flex min-h-[52px] items-center bg-ink px-[26px] font-semibold text-paper hover:bg-accent"
               >
-                {w}
-              </span>
-            ))}
-          </p>
-
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.05] mb-4">
-            <span className="gradient-text">{personal.name}</span>
-          </h1>
-
-          <p className="text-2xl md:text-3xl font-semibold text-ink-light dark:text-ink-dark mb-6 min-h-[2.25rem] md:min-h-[2.75rem]">
-            <span className="typewriter-cursor">{typed}</span>
-          </p>
-
-          <p className="text-base md:text-lg text-ink-light-muted dark:text-ink-dark-muted max-w-2xl mb-8">
-            {personal.bio}
-          </p>
-
-          {personal.location && (
-            <div className="inline-flex items-center gap-1.5 mb-8 text-sm text-ink-light-muted dark:text-ink-dark-muted">
-              <MapPinIcon width={16} height={16} />
-              {personal.location}
+                Ver el trabajo
+              </a>
+              <a
+                href="#contacto"
+                className="inline-flex min-h-[52px] items-center border border-ink px-[26px] font-semibold hover:bg-ink hover:text-paper"
+              >
+                Escribime
+              </a>
             </div>
-          )}
-
-          <div className="flex flex-wrap items-center gap-3 mb-8">
-            <Button
-              size="lg"
-              onClick={() => scrollTo('projects')}
-              rightIcon={<ArrowDownIcon width={18} height={18} />}
-            >
-              Ver proyectos
-            </Button>
-            <Button
-              onClick={openCvModal}
-              variant="secondary"
-              size="lg"
-              leftIcon={<EyeIcon width={18} height={18} />}
-            >
-              Ver CV
-            </Button>
           </div>
 
-          <div className="flex items-center gap-3">
-            <a
-              href={personal.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub"
-              className="w-11 h-11 grid place-items-center rounded-xl border border-border-light dark:border-border-dark text-ink-light dark:text-ink-dark hover:border-accent-500 hover:text-accent-500 hover:-translate-y-0.5 transition-all"
-            >
-              <GitHubIcon />
-            </a>
-            <a
-              href={personal.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="w-11 h-11 grid place-items-center rounded-xl border border-border-light dark:border-border-dark text-ink-light dark:text-ink-dark hover:border-accent-500 hover:text-accent-500 hover:-translate-y-0.5 transition-all"
-            >
-              <LinkedInIcon />
-            </a>
-            <button
-              onClick={openEmailModal}
-              aria-label="Email"
-              className="w-11 h-11 grid place-items-center rounded-xl border border-border-light dark:border-border-dark text-ink-light dark:text-ink-dark hover:border-accent-500 hover:text-accent-500 hover:-translate-y-0.5 transition-all cursor-pointer bg-transparent"
-            >
-              <MailIcon />
-            </button>
-          </div>
+          <dl className="label-mono grid flex-[1_1_320px] grid-cols-[96px_minmax(0,1fr)] border-t border-ink">
+            {facts.map((fact) => (
+              <div key={fact.label} className="col-span-2 grid grid-cols-subgrid border-b border-rule py-3">
+                <dt className="text-muted">{fact.label}</dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
+      </div>
+
+      <div className="gutter">
+        <ul className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(230px,100%),1fr))] gap-x-10 border-t border-ink">
+          {stats.map((stat) => (
+            <li key={stat.value} className="pt-[22px] pb-7">
+              <p className="display text-[56px] leading-none font-semibold">
+                {stat.value}
+              </p>
+              <p className="mt-2.5 text-[15px] text-body">{stat.label}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

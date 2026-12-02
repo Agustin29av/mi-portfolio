@@ -1,72 +1,92 @@
 // src/types/index.ts
 
-export type SkillCategory = 'Frontend' | 'Backend' | 'Librerías Frontend' | 'Bases de Datos' | 'Herramientas';
-
-export interface Skill {
-  name: string;
-  icon: string;
-  level: 1 | 2 | 3 | 4 | 5;
-  category: SkillCategory;
-}
-
-export interface ProjectImage {
-  url: string;
-  caption: string;
-}
-
-export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  tags: string[];
-  githubUrl?: string;
-  liveUrl?: string;
-  imageUrl?: string;
-  images?: ProjectImage[];
-  featured: boolean;
-}
-
-export interface Experience {
-  id: string;
-  company: string;
-  role: string;
-  startDate: string;
-  endDate: string;
-  bullets: string[];
-}
-
 export interface PersonalInfo {
   name: string;
-  role: string;
+  /** Línea corta sobre el titular: rol y tecnologías principales. */
+  roleLine: string;
+  headline: { lead: string; accent: string };
   bio: string;
   email: string;
   linkedin: string;
   github: string;
   cvUrl: string;
-  location?: string;
+  location: string;
 }
 
-export interface Stat {
+/** Fila de la ficha del hero (ubicación, ahora, antes, estudio). */
+export interface Fact {
   label: string;
   value: string;
 }
 
+export interface Stat {
+  value: string;
+  label: string;
+}
+
+export interface Highlight {
+  title: string;
+  text: string;
+}
+
+/** Paso del diagrama de flujo de un trabajo (ver Sweet). */
+export interface FlowStep {
+  label: string;
+  text: string;
+  /** El paso que decide: se pinta invertido. */
+  emphasis?: boolean;
+}
+
+export interface Flow {
+  claim: { lead: string; accent: string };
+  steps: FlowStep[];
+}
+
+/** Un proyecto o una experiencia laboral. */
+export interface Work {
+  /** También es el nombre de la carpeta en src/assets/capturas/. */
+  id: string;
+  name: string;
+  role?: string;
+  period: string;
+  context?: string;
+  summary: string;
+  highlights: Highlight[];
+  stack: string[];
+  link?: { label: string; url: string };
+  flow?: Flow;
+  /** Epígrafes por nombre de archivo sin extensión, p. ej. { "01-vitrina": "…" }. */
+  captions?: Record<string, string>;
+}
+
+export interface SkillGroup {
+  title: string;
+  items: string[];
+}
+
+export interface EducationItem {
+  period: string;
+  title: string;
+  place: string;
+}
+
 export interface PortfolioData {
   personal: PersonalInfo;
-  roles: string[];
+  facts: Fact[];
   stats: Stat[];
-  skills: Skill[];
-  projects: Project[];
-  experiences: Experience[];
+  featured: Work;
+  experiences: Work[];
+  skills: SkillGroup[];
+  education: EducationItem[];
 }
 
 export type SectionId =
-  | 'hero'
-  | 'about'
-  | 'skills'
-  | 'projects'
-  | 'experience'
-  | 'contact';
+  | 'inicio'
+  | 'proyecto'
+  | 'experiencia'
+  | 'stack'
+  | 'formacion'
+  | 'contacto';
 
 export interface NavLink {
   id: SectionId;

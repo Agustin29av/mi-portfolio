@@ -2,25 +2,12 @@
 import type { FormEvent } from 'react';
 import { portfolioData } from '../../data/portfolioData';
 import { useContactForm } from '../../hooks/useContactForm';
-import { useScrollReveal } from '../../hooks/useScrollReveal';
-import { usePortfolioStore } from '../../store/usePortfolioStore';
-import { Button } from '../ui/Button';
-import { SectionTitle } from '../ui/SectionTitle';
-import { CheckIcon, GitHubIcon, LinkedInIcon, MailIcon } from '../ui/Icons';
+import { CheckIcon } from '../ui/Icons';
 
 export function Contact() {
   const { personal } = portfolioData;
-  const { ref, isVisible } = useScrollReveal<HTMLDivElement>();
-  const openEmailModal = usePortfolioStore((s) => s.openEmailModal);
-  const {
-    form,
-    errors,
-    status,
-    botcheck,
-    setBotcheck,
-    updateField,
-    submit,
-  } = useContactForm();
+  const { form, errors, status, botcheck, setBotcheck, updateField, submit } =
+    useContactForm();
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -28,85 +15,50 @@ export function Contact() {
   };
 
   const inputCls =
-    'w-full px-4 py-2.5 rounded-xl border bg-white dark:bg-surface-card-dark border-border-light dark:border-border-dark text-sm text-ink-light dark:text-ink-dark placeholder:text-ink-light-muted dark:placeholder:text-ink-dark-muted focus:border-accent-500 focus:outline-none transition-colors';
+    'w-full border border-ink-rule bg-transparent px-4 py-3 text-paper placeholder:text-rule/70 focus:border-accent-bright focus:outline-none';
+  const labelCls = 'label-mono mb-2 block text-rule';
+  const errorCls = 'mt-1.5 text-sm text-accent-bright';
+  const linkCls =
+    'inline-flex min-h-11 items-center underline underline-offset-4 hover:text-accent-bright';
 
   return (
-    <section id="contact" className="py-24 sm:py-32 relative overflow-hidden">
-      <div className="absolute inset-0 bg-linear-to-b from-transparent via-accent-500/5 to-accent2-500/10 dark:via-accent-500/10 dark:to-accent2-500/10" />
+    <section id="contacto" className="on-ink gutter bg-ink pt-24 pb-10 text-paper">
+      <div className="mx-auto flex max-w-[1200px] flex-col gap-12">
+        <div className="flex flex-col gap-8">
+          <p className="label-mono text-accent-bright">05 — Contacto</p>
+          <h2 className="display text-[clamp(2.625rem,6.4vw,5.75rem)] leading-[0.98] font-semibold">
+            ¿Tenés un proyecto? Hablemos.
+          </h2>
+        </div>
 
-      <div
-        ref={ref}
-        className={`relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal ${isVisible ? 'is-visible' : ''}`}
-      >
-        <SectionTitle
-          eyebrow="Contacto"
-          title={
-            <>
-              Trabajemos <span className="gradient-text">juntos</span>
-            </>
-          }
-          description="¿Tenés un proyecto en mente o una posición para mí? Me encantaría escucharte."
-        />
-
-        <div className="mt-16 grid lg:grid-cols-5 gap-8">
-          {/* Direct contact */}
-          <div className="lg:col-span-2 space-y-3">
-            <button
-              onClick={openEmailModal}
-              className="w-full text-left flex items-center gap-3 p-4 rounded-xl border border-border-light dark:border-border-dark bg-white dark:bg-surface-card-dark hover:border-accent-500 hover:-translate-y-0.5 transition-all cursor-pointer"
-            >
-              <span className="w-10 h-10 grid place-items-center rounded-lg gradient-bg text-white shrink-0">
-                <MailIcon />
-              </span>
-              <span>
-                <span className="block text-xs uppercase tracking-widest text-ink-light-muted dark:text-ink-dark-muted">
-                  Email
-                </span>
-                <span className="block text-sm font-medium break-all">
-                  {personal.email}
-                </span>
-              </span>
-            </button>
+        <div className="flex flex-wrap gap-x-16 gap-y-12">
+          <div className="flex min-w-0 flex-[1_1_360px] flex-col gap-6">
             <a
-              href={personal.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 p-4 rounded-xl border border-border-light dark:border-border-dark bg-white dark:bg-surface-card-dark hover:border-accent-500 hover:-translate-y-0.5 transition-all"
+              href={`mailto:${personal.email}`}
+              className="display self-start text-[clamp(1.375rem,2.6vw,2.25rem)] font-medium break-all underline-offset-[6px] hover:text-accent-bright hover:underline"
             >
-              <span className="w-10 h-10 grid place-items-center rounded-lg gradient-bg text-white">
-                <LinkedInIcon />
-              </span>
-              <span>
-                <span className="block text-xs uppercase tracking-widest text-ink-light-muted dark:text-ink-dark-muted">
-                  LinkedIn
-                </span>
-                <span className="block text-sm font-medium">Conectemos</span>
-              </span>
+              {personal.email}
             </a>
-            <a
-              href={personal.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-3 p-4 rounded-xl border border-border-light dark:border-border-dark bg-white dark:bg-surface-card-dark hover:border-accent-500 hover:-translate-y-0.5 transition-all"
-            >
-              <span className="w-10 h-10 grid place-items-center rounded-lg gradient-bg text-white">
-                <GitHubIcon />
-              </span>
-              <span>
-                <span className="block text-xs uppercase tracking-widest text-ink-light-muted dark:text-ink-dark-muted">
-                  GitHub
-                </span>
-                <span className="block text-sm font-medium">Ver código</span>
-              </span>
-            </a>
+            <ul className="label-mono flex flex-wrap gap-x-9 gap-y-1 text-[15px]">
+              <li>
+                <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                  LinkedIn ↗
+                </a>
+              </li>
+              <li>
+                <a href={personal.github} target="_blank" rel="noopener noreferrer" className={linkCls}>
+                  GitHub ↗
+                </a>
+              </li>
+              <li>
+                <a href={personal.cvUrl} download="Agustin_Aviles_CV.pdf" className={linkCls}>
+                  Descargar CV (PDF)
+                </a>
+              </li>
+            </ul>
           </div>
 
-          {/* Form */}
-          <form
-            onSubmit={onSubmit}
-            noValidate
-            className="lg:col-span-3 p-6 sm:p-8 rounded-2xl border border-border-light dark:border-border-dark bg-white dark:bg-surface-card-dark"
-          >
+          <form onSubmit={onSubmit} noValidate className="flex min-w-0 flex-[1_1_420px] flex-col gap-5">
             {/* Honeypot: invisible para humanos, los bots lo rellenan y Web3Forms descarta */}
             <input
               type="checkbox"
@@ -118,45 +70,51 @@ export function Contact() {
               style={{ display: 'none' }}
               aria-hidden="true"
             />
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium mb-1.5">
+                <label htmlFor="name" className={labelCls}>
                   Nombre
                 </label>
                 <input
                   id="name"
                   type="text"
+                  autoComplete="name"
                   value={form.name}
                   onChange={(e) => updateField('name', e.target.value)}
                   className={inputCls}
-                  placeholder="Tu nombre"
                   aria-invalid={!!errors.name}
+                  aria-describedby={errors.name ? 'name-error' : undefined}
                 />
                 {errors.name && (
-                  <p className="mt-1 text-xs text-red-500">{errors.name}</p>
+                  <p id="name-error" className={errorCls}>
+                    {errors.name}
+                  </p>
                 )}
               </div>
               <div>
-                <label htmlFor="email" className="block text-sm font-medium mb-1.5">
+                <label htmlFor="email" className={labelCls}>
                   Email
                 </label>
                 <input
                   id="email"
                   type="email"
+                  autoComplete="email"
                   value={form.email}
                   onChange={(e) => updateField('email', e.target.value)}
                   className={inputCls}
-                  placeholder="tu@email.com"
                   aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? 'email-error' : undefined}
                 />
                 {errors.email && (
-                  <p className="mt-1 text-xs text-red-500">{errors.email}</p>
+                  <p id="email-error" className={errorCls}>
+                    {errors.email}
+                  </p>
                 )}
               </div>
             </div>
 
-            <div className="mt-4">
-              <label htmlFor="message" className="block text-sm font-medium mb-1.5">
+            <div>
+              <label htmlFor="message" className={labelCls}>
                 Mensaje
               </label>
               <textarea
@@ -165,35 +123,46 @@ export function Contact() {
                 value={form.message}
                 onChange={(e) => updateField('message', e.target.value)}
                 className={`${inputCls} resize-none`}
-                placeholder="Contame en qué estás pensando..."
+                placeholder="Contame en qué estás pensando"
                 aria-invalid={!!errors.message}
+                aria-describedby={errors.message ? 'message-error' : undefined}
               />
               {errors.message && (
-                <p className="mt-1 text-xs text-red-500">{errors.message}</p>
+                <p id="message-error" className={errorCls}>
+                  {errors.message}
+                </p>
               )}
             </div>
 
-            <div className="mt-6 flex items-center gap-4">
-              <Button type="submit" disabled={status === 'sending'} size="lg">
-                {status === 'sending' ? 'Enviando...' : 'Enviar mensaje'}
-              </Button>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+              <button
+                type="submit"
+                disabled={status === 'sending'}
+                className="inline-flex min-h-[52px] cursor-pointer items-center bg-accent-bright px-[26px] font-semibold text-ink hover:bg-paper disabled:cursor-wait disabled:opacity-60"
+              >
+                {status === 'sending' ? 'Enviando…' : 'Enviar mensaje'}
+              </button>
               {status === 'success' && (
-                <span
-                  role="status"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-emerald-600 dark:text-emerald-400"
-                >
-                  <CheckIcon width={16} height={16} />
-                  ¡Mensaje enviado! Te respondo pronto.
+                <span role="status" className="inline-flex items-center gap-2 text-[15px]">
+                  <CheckIcon width={18} height={18} />
+                  Mensaje enviado. Te respondo pronto.
                 </span>
               )}
               {status === 'error' && (
-                <span role="alert" className="text-sm font-medium text-red-500">
-                  Algo falló. Probá de nuevo o escribime por email.
+                <span role="alert" className="text-[15px] text-accent-bright">
+                  No se pudo enviar. Probá de nuevo o escribime por email.
                 </span>
               )}
             </div>
           </form>
         </div>
+
+        <footer className="label-mono mt-6 flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-ink-rule pt-5 text-rule">
+          <span>
+            © {new Date().getFullYear()} {personal.name}
+          </span>
+          <span>{personal.location}</span>
+        </footer>
       </div>
     </section>
   );
