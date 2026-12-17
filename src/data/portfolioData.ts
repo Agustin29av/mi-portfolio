@@ -1,159 +1,175 @@
 // src/data/portfolioData.ts
-import type { NavLink, PortfolioData } from "../types";
+import type { NavLink, PortfolioData } from '../types';
+
+const DESKTOP = 'aspect-[16/10] rounded-[10px]';
+const PHONE = 'aspect-[390/844] w-[17%] rounded-[9%/4.2%] border-[5px] border-[#0c0e14] [--drift:18%]';
 
 export const portfolioData: PortfolioData = {
   personal: {
-    // TODO: completar apellido
-    name: "Agustín Avilés",
-    role: "Frontend Developer",
-    bio: "Desarrollador frontend apasionado por construir interfaces modernas y experiencias de usuario fluidas. Me especializo en el ecosistema React con TypeScript.",
-    // TODO: completar email
-    email: "agusaviles26@gmail.com",
-    // TODO: completar URL de LinkedIn
-    linkedin: "https://linkedin.com/in/agustin-avilés-a1b05b188",
-    // TODO: completar URL de GitHub
-    github: "https://github.com/tu-usuario",
-    cvUrl: "/Agustin_Aviles_CV.pdf",
-    location: "Entre Ríos, Argentina",
+    name: 'Agustín Avilés',
+    role: 'Desarrollador fullstack',
+    bio: 'Experiencia profesional en aplicaciones web, con foco en React, TypeScript y Node.js. Código limpio, mantenible y escalable, en equipos ágiles.',
+    email: 'agusaviles26@gmail.com',
+    linkedin: 'https://linkedin.com/in/agustin-avilés-a1b05b188',
+    github: 'https://github.com/Agustin29av',
+    cvUrl: '/Agustin_Aviles_CV.pdf',
+    photo: '/perfil.webp',
   },
-  roles: ["Frontend Developer"],
-  stats: [
-    { label: "Años de experiencia", value: "1+" },
-    { label: "Proyectos", value: "10+" },
-    { label: "Tecnologías", value: "15+" },
-    { label: "Mates por día", value: "∞" },
+  facts: [
+    ['Actualidad', 'Desarrollador freelance'],
+    ['Formación', 'Lic. en Sistemas de Información, en curso'],
+    ['Ubicación', 'Entre Ríos, Argentina'],
   ],
-  skills: [
-    // Frontend
-    { name: "React", icon: "⚛️", level: 5, category: "Frontend" },
-    { name: "TypeScript", icon: "🔷", level: 5, category: "Frontend" },
-    { name: "JavaScript", icon: "🟨", level: 5, category: "Frontend" },
-    { name: "HTML5", icon: "🧱", level: 5, category: "Frontend" },
-    { name: "CSS3", icon: "🎨", level: 5, category: "Frontend" },
-    { name: "Tailwind CSS", icon: "💨", level: 5, category: "Frontend" },
-    { name: "Zustand", icon: "🐻", level: 5, category: "Frontend" },
-
-    // Backend
-    { name: "Node.js", icon: "🟢", level: 5, category: "Backend" },
-    { name: "Express.js", icon: "⚡", level: 5, category: "Backend" },
-    { name: "APIs REST", icon: "🔌", level: 5, category: "Backend" },
-    { name: "Prisma ORM", icon: "💎", level: 5, category: "Backend" },
-
-    // Librerías Frontend
+  caseStudies: [
     {
-      name: "TanStack Query",
-      icon: "🔄",
-      level: 5,
-      category: "Librerías Frontend",
+      title: 'TuAutoGestión',
+      description:
+        'Sistema de gestión para concesionarias: stock, clientes, ventas, cuotas y comisiones en un panel, con una vitrina online para cada agencia. Cada concesionaria trabaja con sus datos separados.',
+      url: 'https://tuautogestion.com',
+      background: '#0B5A43',
+      shots: [
+        {
+          src: '/projects/tuautogestion.webp',
+          alt: 'Panel de ventas de TuAutoGestión',
+          className: `left-[5%] top-[15%] w-[70%] ${DESKTOP}`,
+        },
+        {
+          src: '/projects/tuautogestion-movil.webp',
+          alt: 'Vitrina de autos en el celular',
+          className: `right-[5%] top-[30%] ${PHONE}`,
+        },
+      ],
+      facts: [
+        ['Rol', 'Proyecto propio: frontend, backend e infraestructura'],
+        ['Frontend', 'React, TypeScript, Vite, Tailwind CSS, TanStack Query, Zustand'],
+        ['Backend', 'Node.js, Express, Prisma, PostgreSQL'],
+        ['Infra', 'Vercel, Render, Supabase, Cloudinary, GitHub Actions'],
+        ['Estado', 'En producción'],
+      ],
     },
     {
-      name: "React Hook Form",
-      icon: "📋",
-      level: 5,
-      category: "Librerías Frontend",
+      title: 'Trading Miami Schooll',
+      description:
+        'Plataforma de una academia de trading: aula virtual, sesiones en vivo, señales, certificados y retiros. Trabajé en certificados, retiros, recompensas y aula.',
+      url: 'https://tradingmiamischooll.com',
+      background: '#3A5BD0',
+      shots: [
+        {
+          src: '/projects/tms-calendario.webp',
+          alt: 'Calendario de sesiones en vivo',
+          className: `right-[5%] top-[11%] w-[54%] ${DESKTOP}`,
+        },
+        {
+          src: '/projects/tms-aula.webp',
+          alt: 'Aula virtual con los módulos del curso',
+          className: 'left-[5%] top-[30%] w-[62%] aspect-[2.25/1] rounded-[10px]',
+        },
+      ],
+      facts: [
+        ['Rol', 'En equipo: frontend, backend e infraestructura'],
+        ['Frontend', 'React, TypeScript, Vite, Tailwind CSS'],
+        ['Backend', '.NET, ASP.NET Core, Entity Framework, PostgreSQL, SignalR'],
+        ['Infra', 'AWS con CDK: ECS, RDS, S3, CloudFront y Amplify. GitHub Actions'],
+        ['Estado', 'En producción'],
+      ],
     },
-    { name: "Recharts", icon: "📊", level: 5, category: "Librerías Frontend" },
-    { name: "Zod", icon: "🛡️", level: 5, category: "Librerías Frontend" },
-
-    // Bases de Datos
-    { name: "MySQL", icon: "🐬", level: 5, category: "Bases de Datos" },
-    { name: "PostgreSQL", icon: "🐘", level: 5, category: "Bases de Datos" },
-
-    // Herramientas
-    { name: "Git", icon: "🌿", level: 5, category: "Herramientas" },
-    { name: "GitHub", icon: "🐙", level: 5, category: "Herramientas" },
-    { name: "Scrum", icon: "🏃", level: 5, category: "Herramientas" },
-    { name: "Figma", icon: "🎯", level: 5, category: "Herramientas" },
-    { name: "Vercel", icon: "▲", level: 5, category: "Herramientas" },
+    {
+      title: 'Carnaval Popular',
+      description:
+        'Encuesta de la comunidad sobre el carnaval de Gualeguaychú. Cada persona vota por noche y por rubro, y los resultados se actualizan en vivo.',
+      url: 'https://carnavalpopular.com',
+      background: '#E4803A',
+      shots: [
+        {
+          src: '/projects/carnaval.webp',
+          alt: 'Inicio de Carnaval Popular con las posiciones',
+          className: `right-[5%] top-[15%] w-[70%] ${DESKTOP}`,
+        },
+        {
+          src: '/projects/carnaval-movil.webp',
+          alt: 'Carnaval Popular en el celular',
+          className: `left-[5%] top-[30%] ${PHONE}`,
+        },
+      ],
+      facts: [
+        ['Rol', 'En equipo: frontend, backend e infraestructura'],
+        ['Frontend', 'React, TypeScript, Vite, Tailwind CSS, TanStack Query'],
+        ['Backend', 'Node.js, Express, Drizzle, PostgreSQL, eventos en vivo (SSE)'],
+        ['Infra', 'Cloudflare Workers y R2, Render, GitHub Actions'],
+        ['Estado', 'En producción'],
+      ],
+    },
   ],
   projects: [
     {
-      id: "concesionario-app",
-      title: "Plataforma de Concesionaria Automotriz",
+      title: 'deturno.com.ar',
       description:
-        "Aplicación fullstack para la gestión y exhibición de vehículos. Incluye un catálogo interactivo para los clientes y un panel de administración integral para gestionar el inventario, registro de ventas, control de finanzas (pagos y cuotas) y administración de leads.",
-      tags: [
-        "React",
-        "TypeScript",
-        "Tailwind CSS",
-        "Node.js",
-        "Express",
-        "Prisma",
-      ],
-      githubUrl: "https://github.com/Agustin29av/concesionario-app",
-      liveUrl: "https://tuautogestion.com", // TODO: Reemplazar con el link real de Vercel
-      imageUrl: "/projects/uno.jpg",
-      images: [
-        {
-          url: "/projects/uno.jpg",
-          caption: "Pantalla inicial",
-        },
-        {
-          url: "/projects/dos.jpg",
-          caption: "Pantalla inicial en el e-commerce de los autos",
-        },
-        {
-          url: "/projects/B1.jpg",
-          caption: "Vista de detalle al seleccionar un auto",
-        },
-        {
-          url: "/projects/cuatro.jpg",
-          caption: "Pantalla de login para administrador",
-        },
-        {
-          url: "/projects/cinco.jpg",
-          caption: "Gestión y listado de stock",
-        },
-        {
-          url: "/projects/seis.jpg",
-          caption: "Vista de stock en la sección de ventas",
-        },
-        {
-          url: "/projects/siete.jpg",
-          caption: "Modal para registrar un nuevo auto en stock",
-        },
-        {
-          url: "/projects/ocho.jpg",
-          caption: "Pantalla de gestión de ventas",
-        },
-        {
-          url: "/projects/nueve.jpg",
-          caption: "Comprobante de venta",
-        },
-        {
-          url: "/projects/diez.jpg",
-          caption: "Gestión y seguimiento de cuotas",
-        },
-        {
-          url: "/projects/once.jpg",
-          caption: "Modal de detalle y cobro de cuota",
-        },
-      ],
-      featured: true,
+        'Farmacias de turno en vivo, con un panel para que el Círculo y el Colegio carguen el mes.',
+      stack: 'Angular, .NET, PostgreSQL',
+      background: '#CFE6DB',
+      shot: { src: '/projects/deturno.webp', alt: 'Farmacias de turno ahora en Gualeguaychú' },
+      status: 'En desarrollo',
+    },
+    {
+      title: 'Asistente virtual de Sweet',
+      description:
+        'Atiende por Instagram y chat web, junta los datos del cliente y deriva cada caso a su sede.',
+      stack: 'Node.js, TypeScript, Express, Supabase',
+      background: '#CBD7F3',
+      shot: { src: '/projects/sweet.webp', alt: 'Panel donde los vendedores toman cada caso' },
+      status: 'En producción',
+    },
+    {
+      title: 'Session 2820',
+      description:
+        'Sitio de un ciclo de música electrónica, con los sets, el lineup y la próxima fecha.',
+      stack: 'HTML, CSS y JavaScript',
+      background: '#B32A1E',
+      shot: { src: '/projects/session2820.webp', alt: 'Fecha y lineup de Session Navidad' },
+      url: 'https://session2820.com.ar',
+    },
+    {
+      title: 'Carlés Empanadas',
+      description:
+        'Sitio de un local de comida, con la carta completa y contacto directo por WhatsApp.',
+      stack: 'Next.js, TypeScript',
+      background: '#EBD3AC',
+      shot: { src: '/projects/carles.webp', alt: 'Portada de Carlés Empanadas' },
+      status: 'En revisión con el cliente',
     },
   ],
   experiences: [
     {
-      id: "my-intelli",
-      company: "My Intelli",
-      role: "Frontend Developer",
-      startDate: "2025",
-      endDate: "2026",
+      title: 'Desarrollador fullstack, freelance',
+      period: 'Mayo 2026 a la actualidad',
+      summary:
+        'Trading Miami Schooll, de julio a noviembre de 2026, y proyectos propios como TuAutoGestión.',
+    },
+    {
+      title: 'Desarrollador frontend, MyIntelli Argentina',
+      period: 'Noviembre 2025 a mayo 2026, remoto',
       bullets: [
-        "Desarrollé interfaces responsivas con React y TypeScript siguiendo buenas prácticas de accesibilidad y performance.",
-        "Implementé componentes reutilizables y un sistema de diseño consistente para acelerar nuevas features.",
-        "Colaboré con el equipo de producto y backend para entregar funcionalidades end-to-end.",
-        // TODO: agregar más logros específicos
+        'Módulos de una plataforma de gestión de turnos y asistencias, con React y Zustand.',
+        'Refactorización de componentes para mejorar la legibilidad y el rendimiento.',
+        'Integración con APIs REST y trabajo en equipo con Scrum.',
       ],
     },
+    {
+      title: 'Licenciatura en Sistemas de Información',
+      period: 'Universidad Autónoma de Entre Ríos, desde marzo de 2024, en curso',
+    },
+  ],
+  skills: [
+    { title: 'Frontend', items: ['React', 'TypeScript', 'Next.js', 'Angular', 'Tailwind CSS'] },
+    { title: 'Backend', items: ['Node.js', 'Express', '.NET', 'Prisma'] },
+    { title: 'Bases de datos', items: ['PostgreSQL', 'MySQL'] },
+    { title: 'Herramientas', items: ['Git y GitHub', 'Figma', 'Vercel', 'Scrum'] },
   ],
 };
 
 export const navLinks: NavLink[] = [
-  { id: "hero", label: "Inicio" },
-  { id: "about", label: "Sobre mí" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Proyectos" },
-  { id: "experience", label: "Experiencia" },
-  { id: "contact", label: "Contacto" },
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#experiencia', label: 'Experiencia' },
+  { href: '#tecnologias', label: 'Tecnologías' },
+  { href: '#contacto', label: 'Contacto' },
 ];

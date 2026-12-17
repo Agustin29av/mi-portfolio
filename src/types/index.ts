@@ -1,40 +1,5 @@
 // src/types/index.ts
 
-export type SkillCategory = 'Frontend' | 'Backend' | 'Librerías Frontend' | 'Bases de Datos' | 'Herramientas';
-
-export interface Skill {
-  name: string;
-  icon: string;
-  level: 1 | 2 | 3 | 4 | 5;
-  category: SkillCategory;
-}
-
-export interface ProjectImage {
-  url: string;
-  caption: string;
-}
-
-export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  tags: string[];
-  githubUrl?: string;
-  liveUrl?: string;
-  imageUrl?: string;
-  images?: ProjectImage[];
-  featured: boolean;
-}
-
-export interface Experience {
-  id: string;
-  company: string;
-  role: string;
-  startDate: string;
-  endDate: string;
-  bullets: string[];
-}
-
 export interface PersonalInfo {
   name: string;
   role: string;
@@ -43,32 +8,61 @@ export interface PersonalInfo {
   linkedin: string;
   github: string;
   cvUrl: string;
-  location?: string;
+  photo: string;
 }
 
-export interface Stat {
-  label: string;
-  value: string;
+/** Par etiqueta y valor, para las listas de datos. */
+export type Fact = [label: string, value: string];
+
+export interface Screenshot {
+  src: string;
+  alt: string;
+}
+
+/** Proyecto destacado: ocupa todo el ancho y lleva ficha técnica. */
+export interface CaseStudy {
+  title: string;
+  description: string;
+  url: string;
+  background: string;
+  /** `className` ubica cada captura dentro del marco. */
+  shots: (Screenshot & { className: string })[];
+  facts: Fact[];
+}
+
+export interface Project {
+  title: string;
+  description: string;
+  stack: string;
+  background: string;
+  shot: Screenshot;
+  /** Con `url` se muestra el link; sin ella, el estado. */
+  url?: string;
+  status?: string;
+}
+
+export interface Experience {
+  title: string;
+  period: string;
+  summary?: string;
+  bullets?: string[];
+}
+
+export interface SkillGroup {
+  title: string;
+  items: string[];
 }
 
 export interface PortfolioData {
   personal: PersonalInfo;
-  roles: string[];
-  stats: Stat[];
-  skills: Skill[];
+  facts: Fact[];
+  caseStudies: CaseStudy[];
   projects: Project[];
   experiences: Experience[];
+  skills: SkillGroup[];
 }
 
-export type SectionId =
-  | 'hero'
-  | 'about'
-  | 'skills'
-  | 'projects'
-  | 'experience'
-  | 'contact';
-
 export interface NavLink {
-  id: SectionId;
+  href: string;
   label: string;
 }
