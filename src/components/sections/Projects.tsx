@@ -3,6 +3,10 @@ import { portfolioData } from '../../data/portfolioData';
 import { ArrowIcon } from '../ui/Icons';
 import type { CaseStudy, Project, Screenshot } from '../../types';
 
+/** En pantallas chicas los proyectos van apilados: cada uno es una tarjeta, para que no se mezclen. */
+const cardCls =
+  'reveal max-lg:gap-0 max-lg:overflow-clip max-lg:rounded-2xl max-lg:border max-lg:border-line max-lg:bg-white max-lg:shadow-[0_12px_32px_-16px_rgba(21,24,34,0.25)]';
+
 function Shot({ src, alt, className }: Screenshot & { className: string }) {
   return (
     <img
@@ -44,9 +48,9 @@ function VisitLink({ url }: { url: string }) {
 
 function CaseStudyItem({ project }: { project: CaseStudy }) {
   return (
-    <article className="reveal group relative flex flex-col gap-8">
+    <article className={`${cardCls} group relative flex flex-col gap-8`}>
       <div
-        className="sheen relative aspect-[2/1] overflow-clip rounded-2xl"
+        className="sheen relative aspect-[2/1] overflow-clip rounded-2xl max-lg:rounded-none"
         style={{ backgroundColor: project.background }}
       >
         <span
@@ -60,7 +64,7 @@ function CaseStudyItem({ project }: { project: CaseStudy }) {
           <Shot key={shot.src} {...shot} />
         ))}
       </div>
-      <div className="flex flex-wrap items-start gap-x-[clamp(32px,6vw,88px)] gap-y-6">
+      <div className="flex flex-wrap items-start max-lg:p-5 max-lg:pb-3 gap-x-[clamp(32px,6vw,88px)] gap-y-6">
         <div className="flex min-w-0 flex-[1_1_400px] flex-col gap-3">
           <h3 className="text-[clamp(26px,2.4vw,32px)] leading-[1.2] font-semibold tracking-[-0.022em]">
             {project.title}
@@ -86,10 +90,10 @@ function CaseStudyItem({ project }: { project: CaseStudy }) {
 function ProjectItem({ project }: { project: Project }) {
   return (
     <article
-      className={`reveal flex min-w-0 flex-col gap-6 ${project.url ? 'group relative' : ''}`}
+      className={`${cardCls} flex min-w-0 flex-col gap-6 ${project.url ? 'group relative' : ''}`}
     >
       <div
-        className="sheen relative aspect-[3/2] overflow-clip rounded-2xl"
+        className="sheen relative aspect-[3/2] overflow-clip rounded-2xl max-lg:rounded-none"
         style={{ backgroundColor: project.background }}
       >
         <Shot
@@ -97,7 +101,7 @@ function ProjectItem({ project }: { project: Project }) {
           className="top-[13%] left-[8%] aspect-[16/10] w-[104%] rounded-[10px]"
         />
       </div>
-      <div className="flex flex-col gap-2.5">
+      <div className="flex flex-col gap-2.5 max-lg:p-5 max-lg:pb-3">
         <h3 className="text-2xl leading-tight font-semibold tracking-[-0.018em]">
           {project.title}
         </h3>
@@ -121,11 +125,11 @@ export function Projects() {
   return (
     <section id="proyectos" className="wrap py-[clamp(64px,7vw,104px)]">
       <h2 className="section-title">Proyectos</h2>
-      <div className="mt-[clamp(32px,3vw,40px)] flex flex-col gap-[clamp(56px,6vw,88px)]">
+      <div className="mt-[clamp(32px,3vw,40px)] flex flex-col gap-10 lg:gap-[clamp(56px,6vw,88px)]">
         {caseStudies.map((project) => (
           <CaseStudyItem key={project.title} project={project} />
         ))}
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] gap-x-8 gap-y-[clamp(48px,5vw,72px)]">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] gap-x-8 gap-y-10 lg:gap-y-[clamp(48px,5vw,72px)]">
           {projects.map((project) => (
             <ProjectItem key={project.title} project={project} />
           ))}
