@@ -10,7 +10,7 @@ export const portfolioData: PortfolioData = {
     role: 'Desarrollador fullstack',
     bio: 'Experiencia profesional en aplicaciones web, con foco en React, TypeScript y Node.js. Código limpio, mantenible y escalable, en equipos ágiles.',
     email: 'agusaviles26@gmail.com',
-    linkedin: 'https://linkedin.com/in/agustin-avilés-a1b05b188',
+    linkedin: 'https://www.linkedin.com/in/agustin-aviles/',
     github: 'https://github.com/Agustin29av',
     cvUrl: '/Agustin_Aviles_CV.pdf',
     photo: '/perfil.webp',
