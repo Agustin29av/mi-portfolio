@@ -36,6 +36,7 @@ export function useContactForm() {
     value: ContactFormData[K],
   ) => {
     setForm((prev) => ({ ...prev, [key]: value }));
+    setErrors((prev) => ({ ...prev, [key]: undefined }));
   };
 
   const submit = async (): Promise<void> => {

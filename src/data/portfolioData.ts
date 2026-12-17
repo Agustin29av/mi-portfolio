@@ -163,7 +163,8 @@ export const portfolioData: PortfolioData = {
     { title: 'Frontend', items: ['React', 'TypeScript', 'Next.js', 'Angular', 'Tailwind CSS'] },
     { title: 'Backend', items: ['Node.js', 'Express', '.NET', 'Prisma'] },
     { title: 'Bases de datos', items: ['PostgreSQL', 'MySQL'] },
-    { title: 'Herramientas', items: ['Git y GitHub', 'Figma', 'Vercel', 'Scrum'] },
+    { title: 'Infraestructura', items: ['AWS', 'Docker', 'GitHub Actions', 'Vercel', 'Render'] },
+    { title: 'Herramientas', items: ['Git y GitHub', 'Figma', 'Scrum'] },
   ],
 };
 

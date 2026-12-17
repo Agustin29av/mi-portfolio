@@ -1,5 +1,6 @@
 // src/components/sections/Projects.tsx
 import { portfolioData } from '../../data/portfolioData';
+import { ArrowIcon } from '../ui/Icons';
 import type { CaseStudy, Project, Screenshot } from '../../types';
 
 function Shot({ src, alt, className }: Screenshot & { className: string }) {
@@ -36,20 +37,7 @@ function VisitLink({ url }: { url: string }) {
       className="inline-flex min-h-11 items-center gap-2 self-start text-[17px] font-semibold text-accent transition-colors group-hover:text-accent-dark after:absolute after:inset-0"
     >
       {new URL(url).host}
-      <svg
-        aria-hidden
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.25"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className="transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-      >
-        <path d="M7 17L17 7M8 7h9v9" />
-      </svg>
+      <ArrowIcon />
     </a>
   );
 }
@@ -58,9 +46,16 @@ function CaseStudyItem({ project }: { project: CaseStudy }) {
   return (
     <article className="reveal group relative flex flex-col gap-8">
       <div
-        className="relative aspect-[2/1] overflow-clip rounded-2xl"
+        className="sheen relative aspect-[2/1] overflow-clip rounded-2xl"
         style={{ backgroundColor: project.background }}
       >
+        <span
+          aria-hidden
+          className="absolute top-4 right-4 z-1 inline-flex min-h-10 translate-y-1 items-center gap-2 rounded-full bg-white px-4 text-[15px] font-semibold opacity-0 shadow-lg transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 max-md:hidden"
+        >
+          Visitar sitio
+          <ArrowIcon />
+        </span>
         {project.shots.map((shot) => (
           <Shot key={shot.src} {...shot} />
         ))}
@@ -94,7 +89,7 @@ function ProjectItem({ project }: { project: Project }) {
       className={`reveal flex min-w-0 flex-col gap-6 ${project.url ? 'group relative' : ''}`}
     >
       <div
-        className="relative aspect-[3/2] overflow-clip rounded-2xl"
+        className="sheen relative aspect-[3/2] overflow-clip rounded-2xl"
         style={{ backgroundColor: project.background }}
       >
         <Shot
