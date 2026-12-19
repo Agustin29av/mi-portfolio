@@ -76,6 +76,9 @@ function ScanVisual() {
   );
 }
 
+const BUBBLE = 'rounded-[18px] px-3.5 py-2 text-[clamp(13px,1.05vw,15px)] leading-snug shadow-[0_10px_24px_-14px_rgb(0_0_0/0.45)]';
+const CHIP = 'label rounded-full px-2.5 py-1.5 text-[9px]';
+
 const CHAT: { bot?: boolean; text: string }[] = [
   { text: 'Hola, ¿venden por mayor?' },
   { bot: true, text: '¡Sí! ¿Desde qué ciudad nos escribís?' },
@@ -90,7 +93,7 @@ function ChatVisual() {
         <motion.p
           key={text}
           {...appear(0.15 + i * 0.3)}
-          className={`max-w-[80%] rounded-[18px] px-3.5 py-2 text-[clamp(13px,1.05vw,15px)] leading-snug shadow-[0_10px_24px_-14px_rgb(0_0_0/0.45)] ${
+          className={`${BUBBLE} max-w-[80%] ${
             bot ? 'self-end rounded-br-[6px] bg-ink text-bone' : 'self-start rounded-bl-[6px] bg-white'
           }`}
         >
@@ -108,16 +111,71 @@ function ChatVisual() {
   );
 }
 
-function CaseCard({ item, color, index }: { item: AiCase; color: string; index: number }) {
+/** Los dos asistentes de la concesionaria: el del equipo, con su borrador, y el que atiende en la vitrina. */
+function AssistantVisual() {
   return (
-    <Reveal delay={index * 0.12} className="h-full">
-      <article className="flex h-full flex-col overflow-clip rounded-[clamp(20px,2.2vw,32px)] bg-ink-2 ring-1 ring-bone/10">
+    <div className="grid w-full items-start gap-[clamp(18px,2.4vw,36px)] text-white sm:grid-cols-2">
+      <div className="flex flex-col gap-2">
+        <p className="label mb-1 text-[10px] text-white/75">En el panel</p>
+        <motion.p {...appear(0.1)} className={`${BUBBLE} max-w-[85%] self-end rounded-br-[6px] bg-bone text-ink`}>
+          ¿Qué tengo para hoy?
+        </motion.p>
+        <motion.div {...appear(0.4)} className={`${BUBBLE} max-w-[92%] self-start rounded-bl-[6px] bg-ink text-bone`}>
+          <p>Hoy tenés 3 turnos y 4 tareas.</p>
+          <ul className="label mt-1.5 flex flex-col gap-0.5 text-[10px] text-bone/65">
+            <li>11:00 · Test drive</li>
+            <li>16:30 · Visita</li>
+            <li>18:00 · Llamada</li>
+          </ul>
+        </motion.div>
+        <motion.div
+          {...appear(0.7)}
+          className="mt-1 flex items-center gap-3 rounded-[14px] border border-dashed border-white/60 bg-white/12 px-3 py-2"
+        >
+          <div className="min-w-0">
+            <p className="label text-[9px] text-white/75">Borrador · Tarea</p>
+            <p className="truncate text-[13px] font-medium">Llamar al cliente · mañana 10:00</p>
+          </div>
+          <span className={`${CHIP} ml-auto shrink-0 bg-bone text-ink`}>Confirmar</span>
+        </motion.div>
+      </div>
+
+      <div className="flex flex-col gap-2 max-sm:hidden">
+        <p className="label mb-1 text-[10px] text-white/75">En la vitrina</p>
+        <motion.p {...appear(0.9)} className={`${BUBBLE} max-w-[85%] self-start rounded-bl-[6px] bg-white text-ink`}>
+          Hola, ¿tienen alguna camioneta 4x4?
+        </motion.p>
+        <motion.p {...appear(1.2)} className={`${BUBBLE} max-w-[92%] self-end rounded-br-[6px] bg-ink text-bone`}>
+          Sí, hay una publicada con 38.000 km. ¿Querés coordinar un test drive?
+        </motion.p>
+        <motion.div {...appear(1.5)} className="mt-1 flex flex-wrap justify-end gap-1.5">
+          <span className={`${CHIP} border border-white/60`}>Pedir test drive</span>
+          <span className={`${CHIP} bg-[#3fcf8e] text-ink`}>Seguir por WhatsApp</span>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+const VISUALS = { assistant: AssistantVisual, scan: ScanVisual, chat: ChatVisual };
+
+function CaseCard({ item, color, index }: { item: AiCase; color: string; index: number }) {
+  const Visual = VISUALS[item.visual];
+  return (
+    <Reveal delay={item.featured ? 0 : (index % 2) * 0.12} className={`h-full ${item.featured ? 'md:col-span-2' : ''}`}>
+      <article
+        className={`flex h-full flex-col overflow-clip rounded-[clamp(20px,2.2vw,32px)] bg-ink-2 ring-1 ring-bone/10 ${
+          item.featured ? 'lg:grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]' : ''
+        }`}
+      >
         <div
           aria-hidden
-          className="h-[clamp(232px,21vw,300px)] px-[clamp(16px,2.6vw,40px)] py-[clamp(18px,2vw,30px)] text-ink"
+          className={`px-[clamp(16px,2.6vw,40px)] py-[clamp(18px,2vw,30px)] text-ink ${
+            item.featured ? 'flex items-center lg:py-[clamp(28px,3vw,48px)]' : 'h-[clamp(232px,21vw,300px)]'
+          }`}
           style={{ backgroundColor: color }}
         >
-          {item.visual === 'scan' ? <ScanVisual /> : <ChatVisual />}
+          <Visual />
         </div>
         <div className="flex flex-1 flex-col gap-4 p-[clamp(20px,2.4vw,36px)]">
           <p className="label flex justify-between gap-4 text-ash">

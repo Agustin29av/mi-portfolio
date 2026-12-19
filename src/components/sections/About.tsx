@@ -87,7 +87,7 @@ export function About() {
         />
         <dl className="mt-[clamp(48px,6vw,96px)] grid grid-cols-3 gap-x-[clamp(12px,3vw,40px)] border-t border-bone/14">
           {stats.map(([value, label], i) => (
-            <Reveal key={label} delay={i * 0.1} className="flex flex-col-reverse gap-2 pt-6">
+            <Reveal key={label} delay={i * 0.1} className="flex flex-col-reverse justify-end gap-2 pt-6">
               <dt className="label text-ash">{label}</dt>
               <dd className="display text-[clamp(52px,8vw,136px)] leading-[0.85]">
                 <CountUp value={value} />

@@ -26,14 +26,14 @@ export const portfolioData: PortfolioData = {
       title: 'TuAutoGestión',
       kind: 'Gestión para concesionarias',
       description:
-        'Stock, clientes, ventas, cuotas y comisiones en un panel, con una vitrina online para cada agencia. Cada concesionaria trabaja con sus datos separados.',
+        'Stock, clientes, ventas, cuotas y comisiones en un panel, con una vitrina online para cada agencia. Cada concesionaria trabaja con sus datos separados, y puede sumar un asistente de IA en el panel y un bot que atiende en la vitrina.',
       role: 'Proyecto propio: frontend, backend e infraestructura',
       status: 'En producción',
       url: 'https://tuautogestion.com',
       color: '#1F74B3',
       tone: 'dark',
       stack: [
-        ['Backend', 'Node.js, Express, Prisma, PostgreSQL'],
+        ['Backend', 'Node.js, Express, Prisma, PostgreSQL, API de Claude'],
         ['Frontend', 'React, TypeScript, Vite, Tailwind CSS, TanStack Query, Zustand'],
         ['Infra', 'Supabase, Cloudinary, GitHub Actions'],
       ],
@@ -168,6 +168,15 @@ export const portfolioData: PortfolioData = {
     intro:
       'Uso modelos de lenguaje dentro de los productos y agentes para construirlos. En los dos casos la regla es la misma: la IA hace el trabajo pesado y una persona decide.',
     cases: [
+      {
+        project: 'TuAutoGestión',
+        kind: 'Asistente del panel y bot de la vitrina',
+        title: 'Un asistente que conoce la concesionaria',
+        body: 'En el panel, el equipo le pregunta por la agenda, los clientes o las cuotas atrasadas, y cada usuario recibe solo lo que tiene permiso de ver. Los turnos, tareas y notas los arma como borradores que la persona confirma antes de guardar. En la vitrina, un bot atiende a los clientes con los autos publicados, ofrece el test drive y deja la consulta en el CRM.',
+        tags: ['API de Claude', 'Herramientas sobre los datos', 'Borradores con confirmación'],
+        visual: 'assistant',
+        featured: true,
+      },
       {
         project: 'DeTurno',
         kind: 'Lectura de planillas',

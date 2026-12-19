@@ -1,8 +1,8 @@
 // src/components/sections/Projects.tsx
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'motion/react';
 import type { MotionValue } from 'motion/react';
-import { useRef } from 'react';
-import type { CSSProperties, FocusEvent, PointerEvent } from 'react';
+import { createRef, useEffect, useMemo, useRef } from 'react';
+import type { CSSProperties, FocusEvent, PointerEvent, RefObject } from 'react';
 import { portfolioData } from '../../data/portfolioData';
 import { EASE } from '../../lib/motion';
 import { scrollToTarget } from '../../lib/scroll';
@@ -138,21 +138,42 @@ function Visual({ project, progress }: { project: CaseStudy; progress: MotionVal
   );
 }
 
+/** Cuánto asoma cada tarjeta apilada por encima de la siguiente. */
+const PEEK = 14;
+
 function CaseCard({
   project,
   index,
   total,
   stackProgress,
+  slotRef,
+  nextRef,
 }: {
   project: CaseStudy;
   index: number;
   total: number;
   /** Avance del scroll por toda la pila, de 0 a 1. */
   stackProgress: MotionValue<number>;
+  slotRef: RefObject<HTMLDivElement | null>;
+  /** La tarjeta que viene después, que es la que tapa a esta. */
+  nextRef?: RefObject<HTMLDivElement | null>;
 }) {
-  const top = 84 + index * 16;
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
+
+  // Una tarjeta más alta que la pantalla se fija cuando ya se vio entera: para eso el CSS necesita su alto.
+  useEffect(() => {
+    const slot = slotRef.current;
+    if (!slot) return;
+    const observer = new ResizeObserver(() => slot.style.setProperty('--card-h', `${slot.offsetHeight}px`));
+    observer.observe(slot);
+    return () => observer.disconnect();
+  }, [slotRef]);
+
+  // En pantallas chicas cada tarjeta se oscurece y se aleja mientras la siguiente le pasa por encima.
+  const { scrollYProgress: cover } = useScroll({ target: nextRef ?? slotRef, offset: ['start end', 'start 96px'] });
+  const coverScale = useTransform(cover, [0, 1], [1, nextRef ? 0.93 : 1]);
+  const coverShade = useTransform(cover, [0, 1], [0, nextRef ? 0.45 : 0]);
 
   // Cada tarjeta se achica un poco cuando las siguientes se le apilan encima.
   const behind = total - 1 - index;
@@ -163,11 +184,16 @@ function CaseCard({
   const dark = project.tone === 'dark';
 
   return (
-    <div className="stack:sticky" style={{ top }} onFocus={(e) => revealCard(e, index, top)}>
+    <div
+      ref={slotRef}
+      style={{ '--slot-top': `${84 + index * PEEK}px` } as CSSProperties}
+      className="sticky top-[min(var(--slot-top),calc(100svh-var(--card-h,0px)-16px))] stack:top-(--slot-top)"
+      onFocus={revealCard}
+    >
       <motion.article
         ref={ref}
-        style={{ '--card-scale': scale, backgroundColor: project.color } as CSSProperties}
-        className={`group relative grid origin-top overflow-clip rounded-[clamp(20px,2.2vw,32px)] text-(--fg) stack:h-[calc(100svh-132px)] stack:max-h-[840px] stack:scale-(--card-scale) lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)_auto] ${dark ? 'tone-dark' : 'tone-light'}`}
+        style={{ '--card-scale': scale, '--cover-scale': coverScale, backgroundColor: project.color } as CSSProperties}
+        className={`group relative grid h-full origin-bottom scale-(--cover-scale) overflow-clip max-lg:grid-cols-[minmax(0,1fr)] max-lg:grid-rows-[auto_1fr_auto] rounded-[clamp(20px,2.2vw,32px)] text-(--fg) stack:h-[calc(100svh-var(--stack-pad))] stack:max-h-[840px] stack:origin-top stack:scale-(--card-scale) lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)_auto] ${dark ? 'tone-dark' : 'tone-light'}`}
       >
         <div aria-hidden className="sheen pointer-events-none absolute inset-0" />
 
@@ -215,7 +241,12 @@ function CaseCard({
         <motion.div
           aria-hidden
           style={{ opacity: shade }}
-          className="pointer-events-none absolute inset-0 bg-ink max-lg:hidden"
+          className="pointer-events-none absolute inset-0 hidden bg-ink stack:block"
+        />
+        <motion.div
+          aria-hidden
+          style={{ opacity: coverShade }}
+          className="pointer-events-none absolute inset-0 bg-ink stack:hidden"
         />
       </motion.article>
     </div>
@@ -226,23 +257,33 @@ function CaseCard({
  * Con las tarjetas apiladas, un link puede recibir el foco del teclado estando tapado por otra.
  * En ese caso se lleva la página a la posición donde esa tarjeta queda arriba de todo.
  */
-function revealCard(e: FocusEvent<HTMLDivElement>, index: number, top: number) {
+function revealCard(e: FocusEvent<HTMLDivElement>) {
   const slot = e.currentTarget;
   const stack = slot.parentElement;
-  if (!stack || getComputedStyle(slot).position !== 'sticky') return;
-  if (!e.target.matches(':focus-visible')) return;
+  if (!stack || !e.target.matches(':focus-visible')) return;
   const gap = parseFloat(getComputedStyle(stack).rowGap) || 0;
-  const stackTop = stack.getBoundingClientRect().top + window.scrollY;
-  scrollToTarget(stackTop + index * (slot.offsetHeight + gap) - top);
+  let offset = stack.getBoundingClientRect().top + window.scrollY;
+  for (const sibling of stack.children) {
+    if (sibling === slot) break;
+    offset += (sibling as HTMLElement).offsetHeight + gap;
+  }
+  // Una tarjeta más alta que la pantalla se muestra desde arriba, debajo del menú.
+  scrollToTarget(offset - Math.max(parseFloat(getComputedStyle(slot).top) || 0, 84));
 }
 
-/** Proyectos destacados: en pantallas grandes se apilan uno sobre otro al bajar. */
+/** Proyectos destacados: se apilan uno sobre otro al bajar. */
 function CaseStack({ projects }: { projects: CaseStudy[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 84px', 'end end'] });
+  const slots = useMemo(() => projects.map(() => createRef<HTMLDivElement>()), [projects]);
 
   return (
-    <div ref={ref} className="flex flex-col gap-6 stack:gap-[28svh]">
+    <div
+      ref={ref}
+      // Lo que no ocupa la tarjeta: el menú, lo que asoman las de atrás y un margen abajo.
+      style={{ '--stack-pad': `${84 + (projects.length - 1) * PEEK + 16}px` } as CSSProperties}
+      className="grid auto-rows-fr grid-cols-[minmax(0,1fr)] gap-6 stack:gap-[28svh]"
+    >
       {projects.map((project, i) => (
         <CaseCard
           key={project.title}
@@ -250,6 +291,8 @@ function CaseStack({ projects }: { projects: CaseStudy[] }) {
           index={i}
           total={projects.length}
           stackProgress={scrollYProgress}
+          slotRef={slots[i]}
+          nextRef={slots[i + 1]}
         />
       ))}
     </div>

@@ -69,7 +69,9 @@ export interface AiCase {
   title: string;
   body: string;
   tags: string[];
-  visual: 'scan' | 'chat';
+  visual: 'assistant' | 'scan' | 'chat';
+  /** Ocupa todo el ancho, con la ilustración al costado. */
+  featured?: boolean;
 }
 
 export interface AiSection {
