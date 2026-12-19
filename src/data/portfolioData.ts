@@ -33,8 +33,8 @@ export const portfolioData: PortfolioData = {
       color: '#1F74B3',
       tone: 'dark',
       stack: [
-        ['Frontend', 'React, TypeScript, Vite, Tailwind CSS, TanStack Query, Zustand'],
         ['Backend', 'Node.js, Express, Prisma, PostgreSQL'],
+        ['Frontend', 'React, TypeScript, Vite, Tailwind CSS, TanStack Query, Zustand'],
         ['Infra', 'Supabase, Cloudinary, GitHub Actions'],
       ],
       shots: {
@@ -56,8 +56,8 @@ export const portfolioData: PortfolioData = {
       color: '#B5E3C8',
       tone: 'light',
       stack: [
-        ['Frontend', 'Angular con SSR, TypeScript'],
         ['Backend', '.NET, ASP.NET Core, Entity Framework, PostgreSQL, API de Claude'],
+        ['Frontend', 'Angular con SSR, TypeScript'],
         ['Infra', 'Supabase'],
       ],
       shots: {
@@ -80,13 +80,36 @@ export const portfolioData: PortfolioData = {
       color: '#2D4BC0',
       tone: 'dark',
       stack: [
-        ['Frontend', 'React, TypeScript, Vite, Tailwind CSS'],
         ['Backend', '.NET, ASP.NET Core, Entity Framework, PostgreSQL, SignalR'],
+        ['Frontend', 'React, TypeScript, Vite, Tailwind CSS'],
         ['Infra', 'AWS con CDK: ECS, RDS, S3, CloudFront y Amplify. GitHub Actions'],
       ],
       shots: {
         front: { src: '/projects/tms-aula.webp', alt: 'Aula virtual con los módulos del curso' },
         back: { src: '/projects/tms-calendario.webp', alt: 'Calendario de sesiones en vivo' },
+      },
+    },
+    {
+      title: 'Gestech',
+      kind: 'Gestión para locales de celulares',
+      description:
+        'Stock por unidad, ventas con canje, señas y cuotas, caja y garantías en un panel, con un catálogo público para cada local. Un solo despliegue atiende a todos los locales, cada uno con sus datos y su diseño.',
+      role: 'Proyecto propio: frontend, backend e infraestructura',
+      status: 'En desarrollo',
+      color: '#E9E2D3',
+      tone: 'light',
+      stack: [
+        ['Backend', '.NET, ASP.NET Core, Entity Framework, PostgreSQL'],
+        ['Frontend', 'React, TypeScript, Tailwind, TanStack Query'],
+        ['Infra', 'Docker, Cloudinary'],
+      ],
+      shots: {
+        front: { src: '/projects/gestech.webp', alt: 'Catálogo público de un local con sus equipos' },
+        back: {
+          src: '/projects/gestech-panel.webp',
+          alt: 'Panel del local con lo que hay para atender hoy y la caja del día',
+        },
+        phone: { src: '/projects/gestech-movil.webp', alt: 'Catálogo de Gestech en el celular' },
       },
     },
   ],
@@ -121,6 +144,15 @@ export const portfolioData: PortfolioData = {
       url: 'https://empanadas-carles.vercel.app',
       color: '#EBD3AC',
       shot: { src: '/projects/carles.webp', alt: 'Portada de Carlés Empanadas' },
+    },
+    {
+      title: 'Don Santia',
+      description:
+        'Landing de un taller de equipamiento 4x4 y estética vehicular de Gualeguaychú, con los servicios, los trabajos hechos y el pedido de turno por WhatsApp.',
+      stack: 'HTML, CSS y JavaScript',
+      status: 'En desarrollo',
+      color: '#C9CED6',
+      shot: { src: '/projects/donsantia.webp', alt: 'Portada de la landing de Don Santia' },
     },
     {
       title: 'Asistente virtual de Sweet',
