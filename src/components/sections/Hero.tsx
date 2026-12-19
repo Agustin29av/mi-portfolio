@@ -21,7 +21,7 @@ function ScrollBadge({ className = '' }: { className?: string }) {
         href="#proyectos"
         onClick={goToAnchor}
         aria-label="Ver proyectos"
-        className="group relative grid size-[clamp(104px,10vw,136px)] place-items-center rounded-full bg-accent text-ink"
+        className="group relative grid size-[clamp(100px,8.6vw,124px)] place-items-center rounded-full bg-accent text-ink"
       >
         <svg aria-hidden viewBox="0 0 120 120" className="absolute inset-0 animate-spin-slow">
           <defs>
@@ -122,7 +122,7 @@ export function Hero({ ready }: { ready: boolean }) {
               />
             </motion.div>
             <motion.div
-              className="absolute -bottom-7 -left-9 sm:-bottom-9 sm:-left-14"
+              className="absolute -bottom-7 -left-9 sm:-bottom-9 sm:-left-14 lg:bottom-[13%] lg:-left-16"
               initial={{ scale: 0, rotate: -90 }}
               animate={ready ? { scale: 1, rotate: 0 } : { scale: 0, rotate: -90 }}
               transition={{ duration: 1.1, ease: EASE, delay: 0.7 }}
