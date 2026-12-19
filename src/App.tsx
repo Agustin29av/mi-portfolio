@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Navbar } from './components/layout/Navbar';
 import { Preloader } from './components/layout/Preloader';
 import { Cursor } from './components/motion/Cursor';
+import { Walker } from './components/motion/Walker';
 import { About } from './components/sections/About';
 import { Ai } from './components/sections/Ai';
 import { Contact } from './components/sections/Contact';
@@ -28,6 +29,7 @@ function App() {
     <MotionConfig reducedMotion="user">
       {intro && <Preloader onDone={onIntroDone} />}
       <Cursor />
+      <Walker />
       <Navbar ready={ready} />
       <Hero ready={ready} />
       <main>

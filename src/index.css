@@ -167,6 +167,43 @@ html.lenis body {
     );
   }
 
+  /* Bichito que camina por el borde. Quieto muestra un solo paso; al andar alterna los dos y se balancea. */
+  .walker-step-b {
+    opacity: 0;
+  }
+
+  .walker-eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: walker-blink 5s steps(1) infinite;
+  }
+
+  .walker[data-walking] .walker-step-a {
+    animation: walker-step 260ms steps(1) infinite;
+  }
+
+  .walker[data-walking] .walker-step-b {
+    animation: walker-step 260ms steps(1) -130ms infinite;
+  }
+
+  .walker[data-walking] .walker-body {
+    animation: walker-bob 260ms steps(1) infinite;
+  }
+
+  .walker:hover .walker-body,
+  .walker:focus-visible .walker-body {
+    translate: 0 -3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .walker-eyes,
+    .walker[data-walking] .walker-step-a,
+    .walker[data-walking] .walker-step-b,
+    .walker[data-walking] .walker-body {
+      animation: none;
+    }
+  }
+
   /* Botón con relleno que sube desde abajo. Los colores vienen de --btn-*. */
   .btn {
     position: relative;
@@ -318,5 +355,30 @@ html.lenis body {
   }
   to {
     translate: 0 320%;
+  }
+}
+
+@keyframes walker-step {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes walker-bob {
+  50% {
+    translate: 0 -1px;
+  }
+}
+
+@keyframes walker-blink {
+  0%,
+  96% {
+    scale: 1 1;
+  }
+  97% {
+    scale: 1 0.1;
   }
 }
