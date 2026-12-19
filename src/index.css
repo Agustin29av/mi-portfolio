@@ -52,8 +52,8 @@
     }
   }
 
+  /* El fondo va solo en html: así lo que está detrás del contenido (el bichito) queda a la vista. */
   body {
-    background-color: var(--color-ink);
     color: var(--color-bone);
     font-size: 17px;
     line-height: 1.55;
@@ -167,7 +167,21 @@ html.lenis body {
     );
   }
 
-  /* Bichito que camina por el borde. Quieto muestra un solo paso; al andar alterna los dos y se balancea. */
+  /* Bichito que anda por el fondo. Aparece y se va de golpe, como un sprite; quieto muestra un solo paso
+     y al andar alterna los dos y se balancea. */
+  .walker {
+    opacity: 0;
+    transform-origin: 50% 100%;
+  }
+
+  .walker[data-state='in'] {
+    animation: walker-in 280ms steps(4) both;
+  }
+
+  .walker[data-state='out'] {
+    animation: walker-in 280ms steps(4) reverse both;
+  }
+
   .walker-step-b {
     opacity: 0;
   }
@@ -190,12 +204,8 @@ html.lenis body {
     animation: walker-bob 260ms steps(1) infinite;
   }
 
-  .walker:hover .walker-body,
-  .walker:focus-visible .walker-body {
-    translate: 0 -3px;
-  }
-
   @media (prefers-reduced-motion: reduce) {
+    .walker,
     .walker-eyes,
     .walker[data-walking] .walker-step-a,
     .walker[data-walking] .walker-step-b,
@@ -380,5 +390,16 @@ html.lenis body {
   }
   97% {
     scale: 1 0.1;
+  }
+}
+
+@keyframes walker-in {
+  from {
+    opacity: 0;
+    scale: 1 0;
+  }
+  to {
+    opacity: 1;
+    scale: 1 1;
   }
 }
