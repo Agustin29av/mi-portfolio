@@ -1,42 +1,60 @@
 // src/components/sections/Experience.tsx
 import { portfolioData } from '../../data/portfolioData';
+import { DrawLine, Reveal } from '../motion/Reveal';
+import { RevealText } from '../motion/RevealText';
 
 export function Experience() {
   return (
-    <section id="experiencia" className="bg-white">
-      <div className="wrap flex flex-wrap gap-x-[clamp(32px,6vw,88px)] gap-y-10 py-[clamp(64px,6vw,88px)]">
-        <h2 className="section-title flex-[1_1_300px]">Experiencia y formación</h2>
-        <div className="relative flex min-w-0 flex-[2_1_520px] flex-col gap-14 pl-9">
-          {/* Línea de tiempo: el tramo azul se dibuja al bajar */}
-          <div aria-hidden className="absolute top-3 bottom-3 left-[7px] w-0.5 bg-line">
-            <div className="draw-line size-full origin-top bg-accent" />
-          </div>
-          {portfolioData.experiences.map((item) => (
-            <article key={item.title} className="relative">
-              <span
-                aria-hidden
-                className="absolute top-[7px] -left-9 size-4 rounded-full border-[3px] border-accent bg-white"
-              />
-              <div className="reveal flex flex-col gap-3.5">
-                <div>
-                  <h3 className="text-[22px] leading-[1.3] font-semibold tracking-[-0.015em]">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-base leading-normal text-muted">{item.period}</p>
-                </div>
-                {item.summary && <p className="text-[17px] leading-[1.55]">{item.summary}</p>}
+    <section id="experiencia" className="wrap py-[clamp(80px,9vw,152px)]">
+      <div className="grid gap-x-10 gap-y-6 pb-[clamp(36px,5vw,80px)] lg:grid-cols-[minmax(160px,1fr)_minmax(0,4.2fr)]">
+        <Reveal>
+          <p className="label pt-3 text-smoke">(Trayectoria)</p>
+        </Reveal>
+        <h2 className="section-title">
+          <RevealText text="Experiencia y *formación*" />
+        </h2>
+      </div>
+
+      <ol>
+        {portfolioData.experiences.map((item) => (
+          <li key={item.title} className="group relative">
+            <DrawLine className="text-ink/20" />
+            <Reveal
+              y={24}
+              className="grid gap-x-10 gap-y-4 py-[clamp(24px,3vw,44px)] transition-[padding] duration-700 ease-expo lg:grid-cols-[minmax(160px,1fr)_minmax(0,4.2fr)] fine:group-hover:pl-4"
+            >
+              <p className="label pt-2 text-smoke tabular-nums">{item.period}</p>
+              <div className="grid gap-x-10 gap-y-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+              <div>
+                <h3 className="display text-[clamp(26px,2.9vw,46px)] leading-none tracking-[-0.03em]">
+                  {item.title}
+                </h3>
+                <p className="em-serif mt-2 text-[clamp(20px,1.8vw,28px)] leading-tight text-smoke">
+                  {item.place}
+                </p>
+              </div>
+              <div className="max-w-[56ch] text-[17px] leading-[1.55] text-ink/80">
+                {item.summary && <p>{item.summary}</p>}
                 {item.bullets && (
-                  <ul className="flex list-disc flex-col gap-2 pl-5 text-[17px] leading-[1.55] marker:text-accent">
+                  <ul className="flex flex-col gap-2.5">
                     {item.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
+                      <li key={bullet} className="relative pl-5">
+                        <span
+                          aria-hidden
+                          className="absolute top-[0.62em] left-0 size-1.5 rounded-full bg-accent-deep"
+                        />
+                        {bullet}
+                      </li>
                     ))}
                   </ul>
                 )}
               </div>
-            </article>
-          ))}
-        </div>
-      </div>
+              </div>
+            </Reveal>
+          </li>
+        ))}
+      </ol>
+      <DrawLine className="text-ink/20" />
     </section>
   );
 }

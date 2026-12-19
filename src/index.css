@@ -1,220 +1,299 @@
-@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
-@import "tailwindcss";
+@import 'tailwindcss';
 
+/*
+  Dirección: negro cálido y hueso, con un solo acento bermellón.
+  El color lo ponen los proyectos; el resto de la página se queda neutro para que resalten.
+  Titulares grandes en Bricolage Grotesque, con palabras sueltas en Instrument Serif itálica.
+*/
 @theme {
-  --font-sans: 'Hanken Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', 'Iowan Old Style', 'Times New Roman', serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
 
-  --color-night: #12141c;
-  --color-night-2: #1b1e29;
-  --color-night-line: #2e3240;
-  --color-night-border: #6b728c;
-  --color-night-muted: #a9aebf;
+  --color-ink: #0c0c0b;
+  --color-ink-2: #161614;
+  --color-ink-3: #24231f;
+  --color-bone: #ece7dd;
+  --color-bone-2: #dfd8ca;
+  --color-ash: #9d978d;
+  --color-smoke: #5c564d;
+  --color-accent: #ff5a2b;
+  --color-accent-deep: #c23a12;
 
-  --color-page: #f6f7f9;
-  --color-ink: #151822;
-  --color-muted: #5a6072;
-  --color-line: #dcdfe6;
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --color-accent: #2f55d4;
-  --color-accent-dark: #1b3796;
-  --color-accent-light: #4468e4;
+  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
+  --animate-spin-slow: spin 18s linear infinite;
 }
+
+@custom-variant fine (@media (hover: hover) and (pointer: fine));
+/* Pantallas donde una tarjeta de proyecto entra entera: ahí se apilan al bajar. */
+@custom-variant stack (@media (min-width: 1024px) and (min-height: 720px));
 
 @layer base {
   html {
     -webkit-font-smoothing: antialiased;
-    scrollbar-gutter: stable;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scrollbar-color: var(--color-ink-3) var(--color-ink);
+    background-color: var(--color-ink);
   }
 
-  html:has(dialog[open]) {
+  html:has(dialog[open]),
+  html:has([data-menu-open]) {
     overflow: hidden;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    html {
+    html:not(.lenis) {
       scroll-behavior: smooth;
     }
   }
 
   body {
-    background-color: var(--color-night);
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
     color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 3px solid #7d9bff;
-    outline-offset: 3px;
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 4px;
   }
 
-  main :focus-visible {
-    outline-color: var(--color-accent);
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
   }
+}
+
+/* Lenis: scroll con inercia. Sin él, la página se mueve con el scroll nativo. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
 @utility wrap {
-  max-width: 1280px;
+  width: 100%;
+  max-width: 1520px;
   margin-inline: auto;
-  padding-inline: clamp(20px, 3vw, 40px);
+  padding-inline: clamp(20px, 4vw, 56px);
+}
+
+/* Etiqueta chica en monoespaciada: fechas, índices, nombres de sección. */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+
+@utility em-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-variation-settings: normal;
 }
 
 @utility section-title {
-  font-size: clamp(32px, 3.2vw, 44px);
-  line-height: 1.12;
-  letter-spacing: -0.028em;
+  font-family: var(--font-display);
   font-weight: 600;
+  font-size: clamp(44px, 7.4vw, 128px);
+  letter-spacing: -0.03em;
+  line-height: 0.92;
 }
 
-@utility btn {
-  display: inline-flex;
-  align-items: center;
-  min-height: 50px;
-  padding-inline: 24px;
-  border-radius: 8px;
-  font-size: 17px;
-  font-weight: 600;
-  transition: background-color 200ms, color 200ms;
-}
+/* Subrayado que se dibuja de izquierda a derecha al pasar el puntero. */
+@utility link-line {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 500ms var(--ease-expo);
 
-@utility btn-primary {
-  background-color: var(--color-accent);
-  color: white;
-
-  &:hover {
-    background-color: var(--color-accent-light);
+  &:hover,
+  &:focus-visible {
+    background-size: 100% 1px;
   }
 }
 
-@utility night-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  transition: color 200ms;
+/* Clases propias. Van en la capa de componentes para que las utilidades de Tailwind las puedan pisar. */
+@layer components {
+  /* Grano fino sobre toda la página: saca el aspecto plano de los fondos lisos. */
+  .grain::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 
-  &:hover {
-    color: #c9d5ff;
+  /* Luz que sigue al puntero en la portada y el contacto. */
+  .spotlight {
+    background-image: radial-gradient(
+      640px circle at var(--mx, 70%) var(--my, 30%),
+      rgb(255 90 43 / 0.13),
+      transparent 70%
+    );
+  }
+
+  /* Botón con relleno que sube desde abajo. Los colores vienen de --btn-*. */
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 54px;
+    padding-inline: 26px;
+    overflow: clip;
+    border-radius: 999px;
+    border: 1px solid var(--btn-border, transparent);
+    background-color: var(--btn-bg);
+    color: var(--btn-fg);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    cursor: pointer;
+    transition: color 450ms var(--ease-expo), border-color 450ms var(--ease-expo);
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: var(--btn-fill);
+    translate: 0 101%;
+    transition: translate 550ms var(--ease-expo), border-radius 550ms var(--ease-expo);
+  }
+
+  @media (hover: hover) {
+    .btn:hover {
+      color: var(--btn-fill-fg);
+      border-color: var(--btn-fill);
+    }
+
+    .btn:hover::before {
+      translate: 0 0;
+    }
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+  }
+
+  .btn-accent {
+    --btn-bg: var(--color-accent);
+    --btn-fg: var(--color-ink);
+    --btn-fill: var(--color-bone);
+    --btn-fill-fg: var(--color-ink);
+  }
+
+  .btn-ghost {
+    --btn-bg: transparent;
+    --btn-fg: var(--color-bone);
+    --btn-border: rgb(236 231 221 / 0.28);
+    --btn-fill: var(--color-bone);
+    --btn-fill-fg: var(--color-ink);
+  }
+
+  .btn-ok {
+    --btn-bg: #7fe0b0;
+    --btn-fg: var(--color-ink);
+    --btn-fill: #7fe0b0;
+    --btn-fill-fg: var(--color-ink);
+  }
+
+  /* Tarjetas de proyecto: el texto encima es claro u oscuro según el color de fondo. */
+  .tone-dark {
+    --fg: #f4f1ea;
+    --fg-soft: rgb(244 241 234 / 0.72);
+    --fg-line: rgb(244 241 234 / 0.2);
+    --chip: rgb(244 241 234 / 0.12);
+  }
+
+  .tone-light {
+    --fg: #10231b;
+    --fg-soft: rgb(16 35 27 / 0.72);
+    --fg-line: rgb(16 35 27 / 0.18);
+    --chip: rgb(16 35 27 / 0.08);
+  }
+
+  .sheen {
+    background-image:
+      radial-gradient(120% 90% at 100% 0%, rgb(255 255 255 / 0.16), transparent 55%),
+      linear-gradient(180deg, transparent 55%, rgb(0 0 0 / 0.14));
+  }
+
+  .btn-on-dark {
+    --btn-bg: #f4f1ea;
+    --btn-fg: #0c0c0b;
+    --btn-fill: #0c0c0b;
+    --btn-fill-fg: #f4f1ea;
+  }
+
+  .btn-on-light {
+    --btn-bg: #10231b;
+    --btn-fg: #f4f1ea;
+    --btn-fill: var(--color-accent);
+    --btn-fill-fg: #0c0c0b;
   }
 }
 
-/* Luz que sigue al puntero: trackPointer() actualiza --x y --y. */
-@property --x {
-  syntax: '<length-percentage>';
-  inherits: true;
-  initial-value: 76%;
-}
-
-@property --y {
-  syntax: '<length-percentage>';
-  inherits: true;
-  initial-value: 45%;
-}
-
-.glow {
-  background-image: radial-gradient(
-    720px circle at var(--x) var(--y),
-    rgb(70 108 240 / 0.3),
-    transparent 72%
-  );
-}
-
-.glow-border {
-  background-image: radial-gradient(
-    420px circle at var(--x) var(--y),
-    #7d9bff,
-    var(--color-night-line) 75%
-  );
-}
-
-.sheen {
-  background-image: linear-gradient(
-    150deg,
-    rgb(255 255 255 / 0.2),
-    transparent 45%,
-    rgb(0 0 0 / 0.16)
-  );
-}
-
-/* Efectos. Sin soporte para animaciones ligadas al scroll, o con movimiento reducido, todo queda visible y quieto. */
-.progress {
-  scale: 0 1;
-}
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  .rise {
-    animation: rise 800ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  .rise-word {
-    animation: rise-word 900ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
-  .unveil {
-    animation: unveil 1100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  }
-
+@media (prefers-reduced-motion: no-preference) {
   .draw-check path {
     stroke-dasharray: 24;
     animation: draw-check 450ms 100ms ease-out both;
   }
 
-  .glow,
-  .glow-border {
-    transition:
-      --x 500ms ease-out,
-      --y 500ms ease-out;
-  }
-
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0px entry 240px;
-    }
-
-    .drift {
-      animation: drift linear both;
-      animation-timeline: view();
-      animation-range: entry 0% exit 0%;
-    }
-
-    .draw-line {
-      animation: draw-line linear both;
-      animation-timeline: view();
-      animation-range: cover 20% cover 65%;
-    }
-
-    .nav-fade {
-      animation: nav-fade linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0px 160px;
-    }
-
-    .progress {
-      animation: grow linear both;
-      animation-timeline: scroll(root);
-    }
+  .pop-in {
+    animation: pop-in 500ms var(--ease-expo) both;
   }
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    translate: 0 28px;
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-spin-slow {
+    animation: none;
   }
 }
 
-@keyframes rise-word {
-  from {
-    translate: 0 110%;
-  }
-}
-
-@keyframes unveil {
-  from {
-    clip-path: inset(100% 0 0 0 round 16px);
-    scale: 1.06;
-  }
+@keyframes marquee {
   to {
-    clip-path: inset(0 0 0 0 round 16px);
+    translate: -50% 0;
   }
 }
 
@@ -224,26 +303,9 @@
   }
 }
 
-@keyframes draw-line {
+@keyframes pop-in {
   from {
-    scale: 1 0;
-  }
-}
-
-@keyframes drift {
-  from {
-    translate: 0 var(--drift, 7%);
-  }
-}
-
-@keyframes nav-fade {
-  from {
-    background-color: transparent;
-  }
-}
-
-@keyframes grow {
-  to {
-    scale: 1 1;
+    opacity: 0;
+    translate: 0 8px;
   }
 }

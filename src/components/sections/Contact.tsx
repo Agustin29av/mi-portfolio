@@ -1,25 +1,24 @@
 // src/components/sections/Contact.tsx
-import { useState } from 'react';
+import { motion, useScroll, useTransform } from 'motion/react';
+import { useRef, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
 import { portfolioData } from '../../data/portfolioData';
 import { useContactForm } from '../../hooks/useContactForm';
+import { goToAnchor } from '../../lib/motion';
+import { useLocalTime } from '../../lib/useLocalTime';
 import type { ContactFormData } from '../../types/contact';
+import { Magnetic } from '../motion/Magnetic';
+import { Reveal } from '../motion/Reveal';
+import { RevealText } from '../motion/RevealText';
 import { CvLink } from '../ui/CvLink';
-import {
-  ArrowIcon,
-  CheckIcon,
-  CopyIcon,
-  EyeIcon,
-  GitHubIcon,
-  LinkedInIcon,
-  MailIcon,
-} from '../ui/Icons';
+import { FitText } from '../ui/FitText';
+import { ArrowIcon, CheckIcon, CopyIcon } from '../ui/Icons';
 import { trackPointer } from '../ui/trackPointer';
 
 const rowCls =
-  'group flex min-h-16 min-w-0 flex-1 items-center gap-4 font-medium sm:text-lg transition-colors hover:text-[#c9d5ff]';
+  'group flex min-h-16 w-full items-center justify-between gap-4 text-[clamp(18px,1.5vw,22px)] font-medium transition-[padding,color] duration-500 ease-expo hover:text-accent fine:hover:pl-3';
 const inputCls =
-  'peer mt-6 block w-full resize-none bg-transparent px-4 pb-2.5 text-base outline-none';
+  'peer block w-full resize-none border-b border-bone/25 bg-transparent pt-7 pb-3 text-[17px] outline-none transition-colors duration-300 focus:border-accent aria-[invalid=true]:border-[#ff9b9b]';
 
 function ContactLinks() {
   const { personal } = portfolioData;
@@ -36,47 +35,49 @@ function ContactLinks() {
   };
 
   return (
-    <ul className="divide-y divide-night-line border-y border-night-line">
-      <li className="flex items-center gap-4">
-        <a href={`mailto:${personal.email}`} className={rowCls}>
-          <MailIcon className="shrink-0 text-[#7d9bff]" />
-          <span className="min-w-0 break-words">{personal.email}</span>
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+        <a
+          href={`mailto:${personal.email}`}
+          className="link-line display text-[clamp(22px,2.5vw,40px)] leading-[1.2] font-medium tracking-[-0.025em] break-all"
+        >
+          {personal.email}
         </a>
         <button
           type="button"
           onClick={() => void copyEmail()}
-          className="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3 text-base text-night-muted transition-colors hover:bg-white/5 hover:text-white"
+          className="label inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-bone/20 px-4 text-ash transition-colors duration-300 hover:border-bone hover:text-bone"
         >
           {copied ? (
-            <CheckIcon width={18} height={18} className="draw-check text-[#7fe0b0]" />
+            <CheckIcon width={15} height={15} className="draw-check text-[#7fe0b0]" />
           ) : (
-            <CopyIcon width={18} height={18} />
+            <CopyIcon width={15} height={15} />
           )}
-          <span aria-live="polite" className="max-sm:sr-only">{copied ? 'Copiado' : 'Copiar'}</span>
+          <span aria-live="polite">{copied ? 'Copiado' : 'Copiar'}</span>
         </button>
-      </li>
-      <li className="flex">
-        <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" className={rowCls}>
-          <LinkedInIcon className="shrink-0 text-[#7d9bff]" />
-          <span className="flex-1">LinkedIn</span>
-          <ArrowIcon />
-        </a>
-      </li>
-      <li className="flex">
-        <a href={personal.github} target="_blank" rel="noopener noreferrer" className={rowCls}>
-          <GitHubIcon className="shrink-0 text-[#7d9bff]" />
-          <span className="flex-1">GitHub</span>
-          <ArrowIcon />
-        </a>
-      </li>
-      <li className="flex">
-        <CvLink className={rowCls}>
-          <EyeIcon className="shrink-0 text-[#7d9bff]" />
-          <span className="flex-1">Ver CV</span>
-          <ArrowIcon />
-        </CvLink>
-      </li>
-    </ul>
+      </div>
+
+      <ul className="divide-y divide-bone/14 border-y border-bone/14">
+        <li>
+          <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" className={rowCls}>
+            LinkedIn
+            <ArrowIcon />
+          </a>
+        </li>
+        <li>
+          <a href={personal.github} target="_blank" rel="noopener noreferrer" className={rowCls}>
+            GitHub
+            <ArrowIcon />
+          </a>
+        </li>
+        <li>
+          <CvLink className={rowCls}>
+            Currículum
+            <ArrowIcon />
+          </CvLink>
+        </li>
+      </ul>
+    </div>
   );
 }
 
@@ -103,21 +104,21 @@ function ContactForm() {
 
     return (
       <div>
-        <div className="relative rounded-xl border border-night-border bg-night/50 transition duration-200 focus-within:border-[#7d9bff] focus-within:ring-4 focus-within:ring-[#7d9bff]/20 has-aria-[invalid=true]:border-[#ff9b9b]">
+        <div className="relative">
           {key === 'message' ? (
-            <textarea rows={5} {...props} />
+            <textarea rows={4} {...props} />
           ) : (
             <input type={key === 'email' ? 'email' : 'text'} autoComplete={key} {...props} />
           )}
           <label
             htmlFor={key}
-            className="absolute inset-x-4 top-2 cursor-text text-sm text-night-muted transition-all duration-200 peer-placeholder-shown:top-[15px] peer-placeholder-shown:text-base peer-focus:top-2 peer-focus:text-sm peer-focus:text-[#a9bcff]"
+            className="label pointer-events-none absolute top-1 left-0 text-ash transition-all duration-300 ease-expo peer-placeholder-shown:top-7 peer-placeholder-shown:text-[15px] peer-focus:top-1 peer-focus:text-[12px] peer-focus:text-accent"
           >
             {label}
           </label>
         </div>
         {errors[key] && (
-          <p id={`${key}-error`} className="rise mt-1.5 text-[15px] text-[#ff9b9b]">
+          <p id={`${key}-error`} className="pop-in mt-2 text-[15px] text-[#ff9b9b]">
             {errors[key]}
           </p>
         )}
@@ -126,82 +127,118 @@ function ContactForm() {
   };
 
   return (
-    <div
-      onPointerMove={trackPointer}
-      className="reveal glow-border min-w-0 flex-[1_1_480px] rounded-[20px] p-px"
+    <form
+      onSubmit={onSubmit}
+      noValidate
+      className="flex flex-col gap-6 rounded-[clamp(20px,2vw,28px)] border border-bone/12 bg-ink-2/80 p-[clamp(22px,3vw,44px)] backdrop-blur-sm scheme-dark"
     >
-      <form
-        onSubmit={onSubmit}
-        noValidate
-        className="flex flex-col gap-4 rounded-[19px] bg-night-2/90 p-[clamp(20px,2.6vw,36px)] scheme-dark"
+      {/* Honeypot: invisible para humanos, los bots lo rellenan y Web3Forms descarta */}
+      <input
+        type="checkbox"
+        name="botcheck"
+        tabIndex={-1}
+        autoComplete="off"
+        checked={!!botcheck}
+        onChange={(e) => setBotcheck(e.target.checked ? 'true' : '')}
+        className="hidden"
+        aria-hidden="true"
+      />
+      <h3 className="display text-[clamp(24px,2.2vw,34px)] tracking-[-0.035em]">
+        Escribime un mensaje
+      </h3>
+      <div className="grid gap-6 sm:grid-cols-2">
+        {field('name', 'Nombre')}
+        {field('email', 'Email')}
+      </div>
+      {field('message', 'Mensaje')}
+      <button
+        type="submit"
+        disabled={status === 'sending'}
+        className={`btn group mt-2 ${status === 'success' ? 'btn-ok' : 'btn-accent'}`}
       >
-        {/* Honeypot: invisible para humanos, los bots lo rellenan y Web3Forms descarta */}
-        <input
-          type="checkbox"
-          name="botcheck"
-          tabIndex={-1}
-          autoComplete="off"
-          checked={!!botcheck}
-          onChange={(e) => setBotcheck(e.target.checked ? 'true' : '')}
-          className="hidden"
-          aria-hidden="true"
-        />
-        <h3 className="mb-2 text-2xl leading-tight font-semibold tracking-[-0.018em]">
-          Escribime un mensaje
-        </h3>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-4">
-          {field('name', 'Nombre')}
-          {field('email', 'Email')}
-        </div>
-        {field('message', 'Mensaje')}
-        <button
-          type="submit"
-          disabled={status === 'sending'}
-          className={`btn group mt-2 cursor-pointer justify-center gap-2.5 text-white disabled:cursor-not-allowed ${
-            status === 'success' ? 'bg-[#1a7f51]' : 'btn-primary'
-          }`}
-        >
-          {status === 'sending' && (
-            <span
-              aria-hidden
-              className="size-4 rounded-full border-2 border-white/40 border-t-white motion-safe:animate-spin"
-            />
-          )}
-          {status === 'success' && <CheckIcon className="draw-check" />}
-          {status === 'sending'
-            ? 'Enviando...'
-            : status === 'success'
-              ? 'Mensaje enviado'
-              : 'Enviar mensaje'}
-          {(status === 'idle' || status === 'error') && <ArrowIcon />}
-        </button>
-        {status === 'success' && (
-          <p role="status" className="rise text-base text-[#7fe0b0]">
-            Gracias por escribirme. Te respondo pronto por email.
-          </p>
+        {status === 'sending' && (
+          <span
+            aria-hidden
+            className="size-4 rounded-full border-2 border-ink/30 border-t-ink motion-safe:animate-spin"
+          />
         )}
-        {status === 'error' && (
-          <p role="alert" className="rise text-base text-[#ff9b9b]">
-            Algo falló. Probá de nuevo o escribime por email.
-          </p>
-        )}
-      </form>
-    </div>
+        {status === 'success' && <CheckIcon className="draw-check" />}
+        {status === 'sending'
+          ? 'Enviando...'
+          : status === 'success'
+            ? 'Mensaje enviado'
+            : 'Enviar mensaje'}
+        {(status === 'idle' || status === 'error') && <ArrowIcon />}
+      </button>
+      {status === 'success' && (
+        <p role="status" className="pop-in text-base text-[#7fe0b0]">
+          Gracias por escribirme. Te respondo pronto por email.
+        </p>
+      )}
+      {status === 'error' && (
+        <p role="alert" className="pop-in text-base text-[#ff9b9b]">
+          Algo falló. Probá de nuevo o escribime por email.
+        </p>
+      )}
+    </form>
   );
 }
 
 export function Contact() {
+  const { name } = portfolioData.personal;
+  const time = useLocalTime();
+  const ref = useRef<HTMLDivElement>(null);
+  // El nombre gigante del pie sube a su lugar a medida que se llega al final.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
+  const nameY = useTransform(scrollYProgress, [0, 1], ['45%', '0%']);
+
   return (
-    <footer id="contacto" onPointerMove={trackPointer} className="glow text-white">
-      <div className="wrap flex min-h-[80svh] flex-wrap content-center items-center gap-x-[clamp(32px,6vw,88px)] gap-y-12 py-[clamp(64px,6vw,88px)]">
-        <div className="reveal flex min-w-0 flex-[1_1_400px] flex-col gap-5">
-          <h2 className="section-title">Contacto</h2>
-          <p className="mb-3 max-w-[440px] text-lg leading-[1.6] text-pretty text-night-muted">
-            ¿Tenés un proyecto o una búsqueda abierta? Contame de qué se trata.
-          </p>
-          <ContactLinks />
+    <footer
+      id="contacto"
+      onPointerMove={trackPointer}
+      className="spotlight relative overflow-clip"
+    >
+      <div className="wrap pt-[clamp(88px,10vw,168px)]">
+        <Reveal>
+          <p className="label text-ash">(Contacto)</p>
+        </Reveal>
+        <h2 className="display mt-6 max-w-[15ch] text-[clamp(42px,7vw,124px)] leading-[0.96] tracking-[-0.03em]">
+          <RevealText text="¿Tenés un proyecto o una búsqueda abierta? *Hablemos.*" />
+        </h2>
+
+        <div className="mt-[clamp(48px,6vw,104px)] grid items-start gap-x-[clamp(32px,6vw,104px)] gap-y-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+          <Reveal>
+            <ContactLinks />
+          </Reveal>
+          <Reveal delay={0.12}>
+            <ContactForm />
+          </Reveal>
         </div>
-        <ContactForm />
+
+        <div className="label mt-[clamp(72px,9vw,144px)] flex flex-wrap items-center justify-between gap-x-8 gap-y-3 border-t border-bone/14 pt-5 text-ash">
+          <p>
+            © {new Date().getFullYear()} {name}
+          </p>
+          <p className="tabular-nums max-sm:hidden">Entre Ríos, AR · {time} GMT-3</p>
+          <Magnetic strength={0.2}>
+            <a
+              href="#"
+              onClick={goToAnchor}
+              className="group flex min-h-11 items-center gap-2 text-bone transition-colors hover:text-accent"
+            >
+              Volver arriba
+              <ArrowIcon className="-rotate-45 transition-transform duration-500 ease-expo group-hover:-translate-y-1" />
+            </a>
+          </Magnetic>
+        </div>
+      </div>
+
+      <div ref={ref} aria-hidden className="wrap overflow-clip pt-4">
+        <motion.div style={{ y: nameY }}>
+          <FitText className="display -mb-[0.1em] leading-[0.8] tracking-[-0.045em] text-bone/[0.07] select-none">
+            {name}
+          </FitText>
+        </motion.div>
       </div>
     </footer>
   );

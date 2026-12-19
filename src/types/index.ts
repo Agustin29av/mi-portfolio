@@ -3,7 +3,11 @@
 export interface PersonalInfo {
   name: string;
   role: string;
-  bio: string;
+  /** Frase de portada. Lo que va entre *asteriscos* se muestra en itálica. */
+  headline: string;
+  /** Párrafo de presentación; se ilumina palabra por palabra al bajar. */
+  about: string;
+  availability: string;
   email: string;
   linkedin: string;
   github: string;
@@ -14,35 +18,44 @@ export interface PersonalInfo {
 /** Par etiqueta y valor, para las listas de datos. */
 export type Fact = [label: string, value: string];
 
+export type ProjectStatus = 'En producción' | 'En desarrollo' | 'En revisión con el cliente';
+
 export interface Screenshot {
   src: string;
   alt: string;
 }
 
-/** Proyecto destacado: ocupa todo el ancho y lleva ficha técnica. */
+/** Proyecto destacado: ocupa una tarjeta entera y lleva ficha técnica. */
 export interface CaseStudy {
   title: string;
+  /** Qué es, en pocas palabras. */
+  kind: string;
   description: string;
-  url: string;
-  background: string;
-  /** `className` ubica cada captura dentro del marco. */
-  shots: (Screenshot & { className: string })[];
-  facts: Fact[];
+  role: string;
+  status: ProjectStatus;
+  url?: string;
+  /** Color de la tarjeta, y si el texto encima va claro u oscuro. */
+  color: string;
+  tone: 'dark' | 'light';
+  stack: Fact[];
+  /** La primera captura va al frente; `back` asoma detrás y `phone` se apoya encima. */
+  shots: { front: Screenshot; back?: Screenshot; phone?: Screenshot };
 }
 
 export interface Project {
   title: string;
   description: string;
   stack: string;
-  background: string;
-  shot: Screenshot;
-  /** Con `url` se muestra el link; sin ella, el estado. */
+  role?: string;
+  status: ProjectStatus;
   url?: string;
-  status?: string;
+  color: string;
+  shot: Screenshot;
 }
 
 export interface Experience {
   title: string;
+  place: string;
   period: string;
   summary?: string;
   bullets?: string[];

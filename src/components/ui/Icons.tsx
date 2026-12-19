@@ -106,3 +106,20 @@ export function ArrowIcon(props: SVGProps<SVGSVGElement>) {
     </svg>
   );
 }
+
+export function ArrowDownIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...baseProps} {...props}>
+      <path d="M12 5v14M6 13l6 6 6-6" />
+    </svg>
+  );
+}
+
+/** Asterisco de ocho puntas: separa los ítems de la marquesina. */
+export function StarIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <svg {...baseProps} strokeWidth={2.5} strokeLinecap="butt" {...props}>
+      <path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1" />
+    </svg>
+  );
+}
