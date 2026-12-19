@@ -30,12 +30,12 @@ export const portfolioData: PortfolioData = {
       role: 'Proyecto propio: frontend, backend e infraestructura',
       status: 'En producción',
       url: 'https://tuautogestion.com',
-      color: '#0B5A43',
+      color: '#1F74B3',
       tone: 'dark',
       stack: [
         ['Frontend', 'React, TypeScript, Vite, Tailwind CSS, TanStack Query, Zustand'],
         ['Backend', 'Node.js, Express, Prisma, PostgreSQL'],
-        ['Infra', 'Vercel, Render, Supabase, Cloudinary, GitHub Actions'],
+        ['Infra', 'Supabase, Cloudinary, GitHub Actions'],
       ],
       shots: {
         front: { src: '/projects/tuautogestion.webp', alt: 'Panel de ventas de TuAutoGestión' },
@@ -46,18 +46,19 @@ export const portfolioData: PortfolioData = {
       },
     },
     {
-      title: 'deturno',
+      title: 'DeTurno',
       kind: 'Farmacias de turno, en vivo',
       description:
         'Página pública para ver qué farmacias están de turno ahora en Gualeguaychú, con letra grande y sin iniciar sesión. Detrás, un panel donde el Círculo y el Colegio de Farmacéuticos cargan el mes a mano, con un reparto automático o desde una foto de la planilla.',
       role: 'Proyecto propio: frontend, backend e infraestructura',
-      status: 'En desarrollo',
-      color: '#D3E9DD',
+      status: 'En producción',
+      url: 'https://deturno.vercel.app',
+      color: '#B5E3C8',
       tone: 'light',
       stack: [
         ['Frontend', 'Angular con SSR, TypeScript'],
         ['Backend', '.NET, ASP.NET Core, Entity Framework, PostgreSQL, API de Claude'],
-        ['Infra', 'Vercel, Render, Supabase'],
+        ['Infra', 'Supabase'],
       ],
       shots: {
         front: { src: '/projects/deturno.webp', alt: 'Farmacias de turno ahora en Gualeguaychú' },
@@ -65,7 +66,7 @@ export const portfolioData: PortfolioData = {
           src: '/projects/deturno-panel.webp',
           alt: 'Panel con el calendario de turnos del mes',
         },
-        phone: { src: '/projects/deturno-movil.webp', alt: 'deturno en el celular' },
+        phone: { src: '/projects/deturno-movil.webp', alt: 'DeTurno en el celular' },
       },
     },
     {
@@ -158,7 +159,7 @@ export const portfolioData: PortfolioData = {
     { title: 'Frontend', items: ['React', 'TypeScript', 'Next.js', 'Angular', 'Tailwind CSS'] },
     { title: 'Backend', items: ['Node.js', 'Express', '.NET', 'Prisma'] },
     { title: 'Bases de datos', items: ['PostgreSQL', 'MySQL'] },
-    { title: 'Infraestructura', items: ['AWS', 'Docker', 'GitHub Actions', 'Vercel', 'Render'] },
+    { title: 'Infraestructura', items: ['AWS', 'Docker', 'GitHub Actions'] },
     { title: 'Herramientas', items: ['Git y GitHub', 'Figma', 'Scrum'] },
   ],
 };

@@ -240,7 +240,7 @@ html.lenis body {
   /* Tarjetas de proyecto: el texto encima es claro u oscuro según el color de fondo. */
   .tone-dark {
     --fg: #f4f1ea;
-    --fg-soft: rgb(244 241 234 / 0.72);
+    --fg-soft: rgb(244 241 234 / 0.82);
     --fg-line: rgb(244 241 234 / 0.2);
     --chip: rgb(244 241 234 / 0.12);
   }
