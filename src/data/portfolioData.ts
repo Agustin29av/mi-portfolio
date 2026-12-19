@@ -7,7 +7,7 @@ export const portfolioData: PortfolioData = {
     role: 'Desarrollador fullstack',
     headline: 'Construyo aplicaciones web *de punta a punta:* interfaz, API e infraestructura.',
     about:
-      'Soy desarrollador fullstack en Entre Ríos, Argentina. Trabajo con .NET, Node.js, React y TypeScript, y me ocupo del proyecto entero: la API, la base de datos, la interfaz y el despliegue. Me gusta llevar una idea hasta producción, como un sistema de gestión para concesionarias o las farmacias de turno de Gualeguaychú.',
+      'Soy desarrollador fullstack en Entre Ríos, Argentina. Me entusiasma crear productos que la gente use de verdad y llevar una idea hasta producción: la API, la base de datos, la interfaz y el despliegue. Trabajo con .NET, Node.js, React y TypeScript, y con agentes de IA como parte del proceso, para avanzar más rápido y poner el foco en el producto.',
     availability: 'Abierto a proyectos y búsquedas',
     email: 'agusaviles26@gmail.com',
     linkedin: 'https://www.linkedin.com/in/agustin-aviles/',
@@ -161,7 +161,7 @@ export const portfolioData: PortfolioData = {
     { title: 'Frontend', items: ['React', 'TypeScript', 'Next.js', 'Angular', 'Tailwind CSS'] },
     { title: 'Bases de datos', items: ['PostgreSQL', 'MySQL'] },
     { title: 'Infraestructura', items: ['AWS', 'Docker', 'GitHub Actions'] },
-    { title: 'Herramientas', items: ['Git y GitHub', 'Figma', 'Scrum'] },
+    { title: 'Herramientas', items: ['Git y GitHub', 'Agentes de IA', 'Figma', 'Scrum'] },
   ],
 };
 
