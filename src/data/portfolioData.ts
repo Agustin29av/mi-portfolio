@@ -103,15 +103,6 @@ export const portfolioData: PortfolioData = {
       shot: { src: '/projects/carnaval.webp', alt: 'Inicio de Carnaval Popular con las posiciones' },
     },
     {
-      title: 'Asistente virtual de Sweet',
-      description:
-        'Atiende por Instagram y chat web, junta los datos del cliente y deriva cada caso a su sede.',
-      stack: 'Node.js, TypeScript, Express, Supabase',
-      status: 'En producción',
-      color: '#CBD7F3',
-      shot: { src: '/projects/sweet.webp', alt: 'Panel donde los vendedores toman cada caso' },
-    },
-    {
       title: 'Session 2820',
       description:
         'Sitio de un ciclo de música electrónica, con los sets, el lineup y la próxima fecha.',
@@ -126,9 +117,19 @@ export const portfolioData: PortfolioData = {
       description:
         'Sitio de un local de comida, con la carta completa y contacto directo por WhatsApp.',
       stack: 'Next.js, TypeScript',
-      status: 'En revisión con el cliente',
+      status: 'En producción',
+      url: 'https://empanadas-carles.vercel.app',
       color: '#EBD3AC',
       shot: { src: '/projects/carles.webp', alt: 'Portada de Carlés Empanadas' },
+    },
+    {
+      title: 'Asistente virtual de Sweet',
+      description:
+        'Bot con inteligencia artificial que atiende por Instagram y chat web, junta los datos del cliente y deriva cada caso a su sede.',
+      stack: 'Node.js, TypeScript, Express, Supabase',
+      status: 'En producción',
+      color: '#CBD7F3',
+      shot: { src: '/projects/sweet.webp', alt: 'Panel donde los vendedores toman cada caso' },
     },
   ],
   experiences: [
