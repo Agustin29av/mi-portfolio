@@ -61,6 +61,23 @@ export interface Experience {
   bullets?: string[];
 }
 
+/** Función con IA que ya está andando en un proyecto. */
+export interface AiCase {
+  /** Título del proyecto, igual que en la lista: de ahí sale el color. */
+  project: string;
+  kind: string;
+  title: string;
+  body: string;
+  tags: string[];
+  visual: 'scan' | 'chat';
+}
+
+export interface AiSection {
+  intro: string;
+  cases: AiCase[];
+  principles: { title: string; body: string }[];
+}
+
 export interface SkillGroup {
   title: string;
   items: string[];
@@ -71,6 +88,7 @@ export interface PortfolioData {
   facts: Fact[];
   caseStudies: CaseStudy[];
   projects: Project[];
+  ai: AiSection;
   experiences: Experience[];
   skills: SkillGroup[];
 }

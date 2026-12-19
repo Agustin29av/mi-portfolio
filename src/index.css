@@ -25,6 +25,7 @@
 
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
   --animate-spin-slow: spin 18s linear infinite;
+  --animate-scan: scan 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 @custom-variant fine (@media (hover: hover) and (pointer: fine));
@@ -307,5 +308,15 @@ html.lenis body {
   from {
     opacity: 0;
     translate: 0 8px;
+  }
+}
+
+/* Franja que recorre la planilla de arriba abajo en la sección de IA. */
+@keyframes scan {
+  from {
+    translate: 0 -100%;
+  }
+  to {
+    translate: 0 320%;
   }
 }

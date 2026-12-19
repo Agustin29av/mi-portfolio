@@ -132,6 +132,46 @@ export const portfolioData: PortfolioData = {
       shot: { src: '/projects/sweet.webp', alt: 'Panel donde los vendedores toman cada caso' },
     },
   ],
+  ai: {
+    intro:
+      'Uso modelos de lenguaje dentro de los productos y agentes para construirlos. En los dos casos la regla es la misma: la IA hace el trabajo pesado y una persona decide.',
+    cases: [
+      {
+        project: 'DeTurno',
+        kind: 'Lectura de planillas',
+        title: 'De una foto al calendario del mes',
+        body: 'Quien carga los turnos sube una foto o un PDF de la planilla y el panel arma el mes. El modelo copia lo que ve y devuelve datos con un formato fijo. Lo que no se llega a leer queda marcado para que lo complete una persona.',
+        tags: ['API de Claude', 'Salida estructurada', 'Revisión humana'],
+        visual: 'scan',
+      },
+      {
+        project: 'Asistente virtual de Sweet',
+        kind: 'Atención al cliente',
+        title: 'Atiende, pregunta y deriva',
+        body: 'Un bot que responde por Instagram y por chat web, junta los datos del cliente y pasa cada caso a su sede. Cuando hace falta una persona, un vendedor lo toma desde el panel.',
+        tags: ['Instagram y chat web', 'Derivación por sede', 'Panel para vendedores'],
+        visual: 'chat',
+      },
+    ],
+    principles: [
+      {
+        title: 'Problema primero',
+        body: 'La IA entra donde le ahorra trabajo real a alguien: cargar un mes entero a mano o contestar cien veces la misma consulta.',
+      },
+      {
+        title: 'Datos con formato',
+        body: 'Le pido al modelo respuestas con una estructura fija, que el sistema puede validar antes de guardarlas.',
+      },
+      {
+        title: 'Una persona decide',
+        body: 'Lo que no puede fallar pasa por una revisión humana. El modelo no completa lo que no sabe.',
+      },
+      {
+        title: 'Agentes para construir',
+        body: 'Desarrollo con agentes de IA: planifico, les reparto el trabajo y reviso cada cambio antes de publicarlo.',
+      },
+    ],
+  },
   experiences: [
     {
       title: 'Desarrollador fullstack',
@@ -167,6 +207,7 @@ export const portfolioData: PortfolioData = {
 
 export const navLinks: NavLink[] = [
   { href: '#proyectos', label: 'Proyectos' },
+  { href: '#ia', label: 'IA' },
   { href: '#experiencia', label: 'Experiencia' },
   { href: '#tecnologias', label: 'Tecnologías' },
   { href: '#contacto', label: 'Contacto' },

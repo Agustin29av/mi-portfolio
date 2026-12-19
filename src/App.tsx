@@ -5,6 +5,7 @@ import { Navbar } from './components/layout/Navbar';
 import { Preloader } from './components/layout/Preloader';
 import { Cursor } from './components/motion/Cursor';
 import { About } from './components/sections/About';
+import { Ai } from './components/sections/Ai';
 import { Contact } from './components/sections/Contact';
 import { Experience } from './components/sections/Experience';
 import { Hero } from './components/sections/Hero';
@@ -33,6 +34,7 @@ function App() {
         <Ticker />
         <About />
         <Projects />
+        <Ai />
         <div className="rounded-[clamp(24px,3.4vw,56px)] bg-bone text-ink">
           <Experience />
           <Skills />
