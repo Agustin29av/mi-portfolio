@@ -12,6 +12,7 @@ export const portfolioData: PortfolioData = {
     email: 'agusaviles26@gmail.com',
     linkedin: 'https://www.linkedin.com/in/agustin-aviles/',
     github: 'https://github.com/Agustin29av',
+    instagram: 'https://www.instagram.com/agustinaviles.dev/',
     cvUrl: '/Agustin_Aviles_CV.pdf',
     photo: '/perfil.webp',
   },

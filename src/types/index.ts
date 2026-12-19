@@ -11,6 +11,7 @@ export interface PersonalInfo {
   email: string;
   linkedin: string;
   github: string;
+  instagram: string;
   cvUrl: string;
   photo: string;
 }

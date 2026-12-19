@@ -31,7 +31,7 @@ function useActiveSection() {
 }
 
 function MobileMenu({ onClose }: { onClose: () => void }) {
-  const { email, linkedin, github } = portfolioData.personal;
+  const { email, linkedin, github, instagram } = portfolioData.personal;
 
   useEffect(() => {
     lockScroll(true);
@@ -89,6 +89,9 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
           </a>
           <a href={github} target="_blank" rel="noopener noreferrer">
             GitHub
+          </a>
+          <a href={instagram} target="_blank" rel="noopener noreferrer">
+            Instagram
           </a>
         </div>
       </motion.div>

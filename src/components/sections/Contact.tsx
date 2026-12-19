@@ -71,6 +71,12 @@ function ContactLinks() {
           </a>
         </li>
         <li>
+          <a href={personal.instagram} target="_blank" rel="noopener noreferrer" className={rowCls}>
+            Instagram
+            <ArrowIcon />
+          </a>
+        </li>
+        <li>
           <CvLink className={rowCls}>
             Currículum
             <ArrowIcon />
