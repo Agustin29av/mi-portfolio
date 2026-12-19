@@ -106,6 +106,7 @@ export function Hero({ ready }: { ready: boolean }) {
             className="relative w-[clamp(190px,min(24vw,33svh),350px)] justify-self-end max-lg:order-1 max-lg:w-[min(64%,280px)]"
           >
             <motion.div
+              data-hideout
               className="aspect-[4/5] overflow-clip rounded-[clamp(18px,2vw,28px)]"
               initial={{ clipPath: 'inset(100% 0 0 0 round 28px)' }}
               animate={{ clipPath: ready ? 'inset(0% 0 0 0 round 28px)' : 'inset(100% 0 0 0 round 28px)' }}

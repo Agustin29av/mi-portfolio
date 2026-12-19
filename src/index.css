@@ -171,19 +171,46 @@ html.lenis body {
      y al andar alterna los dos y se balancea. */
   .walker {
     opacity: 0;
+  }
+
+  /* La escala va en el envoltorio de adentro: en .walker se sumaría a la posición. */
+  .walker-pop {
     transform-origin: 50% 100%;
   }
 
   .walker[data-state='in'] {
-    animation: walker-in 280ms steps(4) both;
+    animation: walker-fade 280ms steps(4) both;
   }
 
   .walker[data-state='out'] {
-    animation: walker-in 280ms steps(4) reverse both;
+    animation: walker-fade 280ms steps(4) reverse both;
   }
 
-  .walker-step-b {
+  .walker[data-state='in'] .walker-pop {
+    animation: walker-pop 280ms steps(4) both;
+  }
+
+  .walker[data-state='out'] .walker-pop {
+    animation: walker-pop 280ms steps(4) reverse both;
+  }
+
+  .walker-step-b,
+  .walker-alert {
     opacity: 0;
+  }
+
+  /* Los ojos se corren un píxel del dibujo hacia donde está el puntero. */
+  .walker-look {
+    translate: calc(var(--look, 0) * 1px) 0;
+  }
+
+  /* Cuando lo ven: signo de exclamación y un saltito. */
+  .walker[data-alert] .walker-alert {
+    opacity: 1;
+  }
+
+  .walker[data-alert] .walker-body {
+    animation: walker-hop 300ms steps(3) both;
   }
 
   .walker-eyes {
@@ -206,6 +233,7 @@ html.lenis body {
 
   @media (prefers-reduced-motion: reduce) {
     .walker,
+    .walker .walker-pop,
     .walker-eyes,
     .walker[data-walking] .walker-step-a,
     .walker[data-walking] .walker-step-b,
@@ -393,13 +421,26 @@ html.lenis body {
   }
 }
 
-@keyframes walker-in {
+@keyframes walker-fade {
   from {
     opacity: 0;
-    scale: 1 0;
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes walker-pop {
+  from {
+    scale: 1 0;
+  }
+  to {
     scale: 1 1;
+  }
+}
+
+@keyframes walker-hop {
+  40% {
+    translate: 0 -4px;
   }
 }

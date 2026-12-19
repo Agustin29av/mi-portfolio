@@ -37,7 +37,7 @@ function App() {
         <About />
         <Projects />
         <Ai />
-        <div className="rounded-[clamp(24px,3.4vw,56px)] bg-bone text-ink">
+        <div data-hideout className="rounded-[clamp(24px,3.4vw,56px)] bg-bone text-ink">
           <Experience />
           <Skills />
         </div>

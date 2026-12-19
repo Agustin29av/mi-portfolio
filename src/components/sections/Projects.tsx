@@ -192,6 +192,7 @@ function CaseCard({
     >
       <motion.article
         ref={ref}
+        data-hideout
         style={{ '--card-scale': scale, '--cover-scale': coverScale, backgroundColor: project.color } as CSSProperties}
         className={`group relative grid h-full origin-bottom scale-(--cover-scale) overflow-clip max-lg:grid-cols-[minmax(0,1fr)] max-lg:grid-rows-[auto_1fr_auto] rounded-[clamp(20px,2.2vw,32px)] text-(--fg) stack:h-[calc(100svh-var(--stack-pad))] stack:max-h-[840px] stack:origin-top stack:scale-(--card-scale) lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)_auto] ${dark ? 'tone-dark' : 'tone-light'}`}
       >
@@ -303,6 +304,7 @@ function ProjectItem({ project, index }: { project: Project; index: number }) {
   return (
     <article className="group relative flex flex-col gap-5 md:even:mt-[clamp(48px,7vw,112px)]">
       <motion.div
+        data-hideout
         className="sheen relative aspect-[16/11] overflow-clip rounded-[clamp(16px,1.6vw,24px)]"
         style={{ backgroundColor: project.color }}
         initial={{ clipPath: 'inset(100% 0 0 0 round 24px)' }}

@@ -164,6 +164,7 @@ function CaseCard({ item, color, index }: { item: AiCase; color: string; index: 
   return (
     <Reveal delay={item.featured ? 0 : (index % 2) * 0.12} className={`h-full ${item.featured ? 'md:col-span-2' : ''}`}>
       <article
+        data-hideout
         className={`flex h-full flex-col overflow-clip rounded-[clamp(20px,2.2vw,32px)] bg-ink-2 ring-1 ring-bone/10 ${
           item.featured ? 'lg:grid lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]' : ''
         }`}
