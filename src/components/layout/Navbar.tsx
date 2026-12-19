@@ -31,7 +31,7 @@ function useActiveSection() {
 }
 
 function MobileMenu({ onClose }: { onClose: () => void }) {
-  const { email, linkedin, github, instagram } = portfolioData.personal;
+  const { email, linkedin, github, instagram, whatsapp } = portfolioData.personal;
 
   useEffect(() => {
     lockScroll(true);
@@ -83,7 +83,10 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
         <a href={`mailto:${email}`} className="text-bone normal-case">
           {email}
         </a>
-        <div className="flex gap-6">
+        <div className="flex flex-wrap gap-x-6 gap-y-3">
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+            WhatsApp
+          </a>
           <a href={linkedin} target="_blank" rel="noopener noreferrer">
             LinkedIn
           </a>

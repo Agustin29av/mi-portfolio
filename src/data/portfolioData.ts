@@ -13,6 +13,7 @@ export const portfolioData: PortfolioData = {
     linkedin: 'https://www.linkedin.com/in/agustin-aviles/',
     github: 'https://github.com/Agustin29av',
     instagram: 'https://www.instagram.com/agustinaviles.dev/',
+    whatsapp: `https://wa.me/5493446324912?text=${encodeURIComponent('Hola Agustín, vi tu portfolio y quería hacerte una consulta.')}`,
     cvUrl: '/Agustin_Aviles_CV.pdf',
     photo: '/perfil.webp',
   },

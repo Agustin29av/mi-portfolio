@@ -12,6 +12,8 @@ export interface PersonalInfo {
   linkedin: string;
   github: string;
   instagram: string;
+  /** Enlace de WhatsApp con el mensaje ya escrito. */
+  whatsapp: string;
   cvUrl: string;
   photo: string;
 }

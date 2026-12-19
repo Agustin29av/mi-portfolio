@@ -59,6 +59,12 @@ function ContactLinks() {
 
       <ul className="divide-y divide-bone/14 border-y border-bone/14">
         <li>
+          <a href={personal.whatsapp} target="_blank" rel="noopener noreferrer" className={rowCls}>
+            WhatsApp
+            <ArrowIcon />
+          </a>
+        </li>
+        <li>
           <a href={personal.linkedin} target="_blank" rel="noopener noreferrer" className={rowCls}>
             LinkedIn
             <ArrowIcon />
