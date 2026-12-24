@@ -140,9 +140,9 @@ export const portfolioData: PortfolioData = {
     {
       title: 'Carlés Empanadas',
       description:
-        'Sitio de un local de comida, con la carta completa y contacto directo por WhatsApp.',
+        'Propuesta de sitio para un local de comida, con la carta completa y contacto directo por WhatsApp.',
       stack: 'Next.js, TypeScript',
-      status: 'En producción',
+      status: 'Propuesta enviada',
       url: 'https://empanadas-carles.vercel.app',
       color: '#EBD3AC',
       shot: { src: '/projects/carles.webp', alt: 'Portada de Carlés Empanadas' },
@@ -150,9 +150,9 @@ export const portfolioData: PortfolioData = {
     {
       title: 'Don Santia',
       description:
-        'Landing de un taller de equipamiento 4x4 y estética vehicular de Gualeguaychú, con los servicios, los trabajos hechos y el pedido de turno por WhatsApp.',
+        'Propuesta de landing para un taller de equipamiento 4x4 y estética vehicular de Gualeguaychú, con los servicios, los trabajos hechos y el pedido de turno por WhatsApp.',
       stack: 'HTML, CSS y JavaScript',
-      status: 'En desarrollo',
+      status: 'Propuesta enviada',
       color: '#C9CED6',
       shot: { src: '/projects/donsantia.webp', alt: 'Portada de la landing de Don Santia' },
     },

@@ -21,7 +21,7 @@ export interface PersonalInfo {
 /** Par etiqueta y valor, para las listas de datos. */
 export type Fact = [label: string, value: string];
 
-export type ProjectStatus = 'En producción' | 'En desarrollo' | 'En revisión con el cliente';
+export type ProjectStatus = 'En producción' | 'En desarrollo' | 'Propuesta enviada';
 
 export interface Screenshot {
   src: string;
